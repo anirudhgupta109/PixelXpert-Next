@@ -1,3 +1,8 @@
+**canary-546**  
+- ui: Reorganize preference menus and remove Icon Packs  
+- Allow hiding desktop app handle and preference UI  
+- Forward handed-off SceneWindowRootView touch events to mGestureDetector  
+  
 **canary-545**  
 - Defer wakeUpFromWakeKey until single/long/double power gesture resolves  
 - Use getMaxMultiPressCount and read beganFromNonInteractive to prevent locking unlocked screen for gestures  
