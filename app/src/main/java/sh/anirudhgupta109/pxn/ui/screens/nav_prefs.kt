@@ -2,6 +2,7 @@ package sh.anirudhgupta109.pxn.ui.screens
 
 import sh.anirudhgupta109.pxn.R
 import sh.anirudhgupta109.pxn.ui.prefs.PrefScreen
+import sh.anirudhgupta109.pxn.ui.prefs.node.Category
 import sh.anirudhgupta109.pxn.ui.prefs.node.Illustration
 import sh.anirudhgupta109.pxn.ui.prefs.node.NavRow
 import sh.anirudhgupta109.pxn.ui.prefs.node.SwitchPref
@@ -23,6 +24,25 @@ val nav_prefs: PrefScreen = PrefScreen(
 			default = "false",
 			summaryOn = R.string.general_on,
 			summaryOff = R.string.general_off,
+		),
+		Category(
+			title = R.string.launcher_section,
+			ignore = true,
+			children = listOf(
+				SwitchPref(
+					key = "ForceThemedLauncherIcons",
+					title = R.string.force_themed_icons_title,
+					summary = R.string.force_themed_icons_summary,
+					default = "false",
+				),
+				SwitchPref(
+					key = "RecentClearAllReposition",
+					title = R.string.clear_all_reposition_title,
+					default = "false",
+					summaryOn = R.string.general_on,
+					summaryOff = R.string.general_off,
+				),
+			),
 		),
 	),
 )
