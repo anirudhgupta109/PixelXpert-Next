@@ -1,3 +1,7 @@
+**canary-547**  
+- Add configurable home screen double-tap gesture  
+- Prevent stuck overlay views and hide on keyguard  
+  
 **canary-546**  
 - ui: Reorganize preference menus and remove Icon Packs  
 - Allow hiding desktop app handle and preference UI  
