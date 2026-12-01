@@ -13,6 +13,7 @@ import android.view.Display
 import android.view.WindowManager
 import io.github.libxposed.api.XposedModuleInterface
 import sh.anirudhgupta109.pxn.Constants
+import sh.anirudhgupta109.pxn.xposed.XPrefs.Xprefs
 import sh.anirudhgupta109.pxn.xposed.XposedModPack
 import sh.anirudhgupta109.pxn.xposed.annotations.FrameworkModPack
 import sh.anirudhgupta109.pxn.xposed.utils.SystemUtils
@@ -74,6 +75,7 @@ class PhoneWindowManager(context: Context) : XposedModPack(context) {
 					Constants.ACTION_HOME -> callMethod(windowMan, "launchHomeFromHotKey", Display.DEFAULT_DISPLAY)
 					Constants.ACTION_BACK -> callMethod(windowMan, "backKeyPress")
 					Constants.ACTION_SLEEP -> SystemUtils.sleep()
+					Constants.ACTION_TORCH -> SystemUtils.toggleFlash(Xprefs.getBoolean("AnimateFlashlight", false))
 					Constants.ACTION_SWITCH_APP_PROFILE -> switchAppProfile()
 				}
 			} catch (ignored: Throwable) {
@@ -155,6 +157,7 @@ class PhoneWindowManager(context: Context) : XposedModPack(context) {
 			intentFilter.addAction(Constants.ACTION_HOME)
 			intentFilter.addAction(Constants.ACTION_BACK)
 			intentFilter.addAction(Constants.ACTION_SLEEP)
+			intentFilter.addAction(Constants.ACTION_TORCH)
 			intentFilter.addAction(Constants.ACTION_SWITCH_APP_PROFILE)
 			// for Android 14, receiver flag is mandatory
 			mContext.registerReceiver(broadcastReceiver, intentFilter, RECEIVER_EXPORTED)
