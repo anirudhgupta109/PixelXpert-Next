@@ -1,3 +1,7 @@
+**canary-548**  
+- Fix system_server deadlock by caching flashlight preference in SystemUtils  
+- Fix NullPointerException on zero-argument proxy method calls  
+  
 **canary-547**  
 - Add configurable home screen double-tap gesture  
 - Prevent stuck overlay views and hide on keyguard  
