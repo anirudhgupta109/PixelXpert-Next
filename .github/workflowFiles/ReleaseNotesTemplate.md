@@ -3,7 +3,7 @@
 Compatibility:
 Pixel Stock Rom:
 17
-17 QPR1
+17 QPR1 (might be limited support since P11 series never got QPR1 in any capacity (beta or stable))
 17 QPR2
 17 QPR3 Beta (limited support)
 

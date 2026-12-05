@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Telegram
+    url: https://t.me/PixelXpert_Discussion
+    about: Join our Telegram chat for community support and quick questions.
+  - name: XDA Forums Thread
+    url: https://xdaforums.com/t/mod-xposed-magisk-ksu-android-17-pixelxpert-next-system-modifications-for-pixel6-11-phones.4800391/
+    about: Discuss features, feedback, and general help on the official XDA thread.
