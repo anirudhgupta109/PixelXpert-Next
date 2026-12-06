@@ -51,6 +51,14 @@
     <string name="statusbar_header_summary">便利なデータを示す細いバー</string>
     <string name="nav_header">ナビゲーションバー</string>
     <string name="nav_header_summary">アプリのナビゲート方法を変更する</string>
+    <string name="notifications_header_title">Sound &amp; notifications</string>
+    <string name="notifications_header_summary">Keep the pings and volume in check</string>
+    <string name="display_header_title">Display</string>
+    <string name="display_header_summary">Bend the screen to your will</string>
+    <string name="gestures_header_title">Gestures &amp; buttons</string>
+    <string name="gestures_header_summary">Make your taps and keys do more</string>
+    <string name="power_header_title">Power &amp; flashlight</string>
+    <string name="power_header_summary">Light up the dark and tweak power</string>
     <string name="dialer_header">電話 &amp; ダイヤラ</string>
     <string name="dialer_header_summary">電話の機能を変更</string>
     <string name="misc_header">その他</string>
@@ -61,6 +69,21 @@
     <string name="pm_header_summary">APKファイルのセキュリティチェックをバイパスする</string>
     <string name="hotspot_header">Wi-Fi アクセスポイント</string>
     <string name="hotspot_header_summary">アクセスポイントの隠し機能</string>
+    <!--Section titles for reorganized menus-->
+    <string name="aod_doze_category">Always-on display</string>
+    <string name="display_brightness_resolution_category">Brightness &amp; resolution</string>
+    <string name="display_layout_category">Screen &amp; windows</string>
+    <string name="display_capture_category">Screen capture</string>
+    <string name="gestures_screen_wake_category">Screen &amp; ambient gestures</string>
+    <string name="gestures_homescreen_category">Pixel Launcher</string>
+    <string name="home_double_tap_action_title">Double-tap home screen</string>
+    <string name="home_double_tap_action_summary">Applies only to Pixel Launcher</string>
+    <string name="expand_qs">Open quick settings</string>
+    <string name="gestures_hardware_torch_category">Flashlight shortcut</string>
+    <string name="power_charging_category">Power &amp; charging</string>
+    <string name="power_flashlight_category">Flashlight</string>
+    <string name="sound_media_category">Sound &amp; media</string>
+    <string name="system_tools_category">System &amp; developer tools</string>
     <!-- Hotspot settings-->
     <string name="hotspot_hide_ssid_title">SSIDを隠す</string>
     <string name="hotspot_inactivity_timeout_title">無操作タイムアウト</string>
@@ -299,6 +322,8 @@
     <string name="allow_all_screen_rotations">Force-unlock all screen rotations</string>
     <string name="allow_all_screen_rotations_summary">Will also ignore manual rotation floating button</string>
     <string name="force_no_cutout">Ignore the camera cutout</string>
+    <string name="hide_app_handle_title">Hide desktop app handle</string>
+    <string name="hide_app_handle_summary">Hides the desktop-windowing pill handle drawn at the top of apps</string>
     <string name="clear_all_reposition_title">Add an accessible clear-all button to recents page</string>
     <string name="force_themed_icons_title">不足しているテーマアイコンを自動生成</string>
     <string name="force_themed_icons_summary">Pixel launcher のみ</string>
@@ -416,7 +441,7 @@
     <string name="menu_updates">アプリのアップデート</string>
     <string name="monitoring_category_title">モニタリングのオプション</string>
     <string name="netstat_header">ネットワーク統計の設定</string>
-    <string name="string_formatter_manual_body_v3">通常のテキストに加えて、日付、データ使用量、温度などの動的変数も使用できます。\n\n$G\&lt;format\&gt; : グレゴリオ暦の日付、形式* に基づく\n$P&lt;format&gt; : ペルシアの日付、形式* に基づく\n$Nrx : 総ダウンロード数指定された期間の ** ***\n$Ntx: 指定された期間の合計アップロード数 ** ***\n$Nall : 指定された期間の合計トラフィック ** ***\n$Nssid : WiFi SSID 名 (該当する場合)\n\n$T\&lt;format\&gt;[interval] ： 温度; \nフォーマットは、b (バッテリー用)、c (CPU 用)、g (GPU 用)、および s (スキン用) です。 \n最後に、オプションの更新間隔の秒数があります (デフォルト: 60 秒)\n\n*フォーマット用ドキュメントで「Java Date Format」を検索してください\n**PixelXpert/その他メニュー/ネットワーク統計設定で統計期間を指定できます\n*** $N $Nc に置き換えると、モバイル データ統計が得られます (例: Nrx の代わりに $Ncrx ) )</string>
+    <string name="string_formatter_manual_body_v3">In addition to the normal text, dynamic variables are also available, like Date, Data usage and Temperature:\n\n$G\&lt;format\&gt; : Gregorian date, based on format*\n$P&lt;format&gt; : Persian date, based on format*\n$Nrx : Total Downloads in specified period ** ***\n$Ntx: Total Uploads in specified period ** ***\n$Nall : Total Traffic in specified period ** ***\n$Nssid : WiFi SSID name (if applicable)\n\n$T\&lt;format\&gt;[interval] : Temperature; \nformat can be b (for battery), c (for CPU), g (for GPU) and s (for skin) \nLastly, there is OPTIONAL number of update interval in seconds (default: 60 seconds)\n\n*for format documentation, search for \"Java Date Format\"\n**You can specify the statistics period in PixelXpert-Next/Status bar/Network statistics settings\n***If you replace $N with $Nc you will get with mobile data statistics (e.g. $Ncrx instead of Nrx)</string>
     <string name="update_channel_name">アップデート</string>
     <string name="download_channel_name">ダウンロード</string>
     <string name="assets_download_title">ファイルをダウンロード中</string>

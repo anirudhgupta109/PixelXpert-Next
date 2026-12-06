@@ -51,6 +51,14 @@
     <string name="statusbar_header_summary">Det tunna fältet som visar användbar data</string>
     <string name="nav_header">Navigeringsfält</string>
     <string name="nav_header_summary">Ändra hur du navigerar via appar</string>
+    <string name="notifications_header_title">Sound &amp; notifications</string>
+    <string name="notifications_header_summary">Keep the pings and volume in check</string>
+    <string name="display_header_title">Display</string>
+    <string name="display_header_summary">Bend the screen to your will</string>
+    <string name="gestures_header_title">Gestures &amp; buttons</string>
+    <string name="gestures_header_summary">Make your taps and keys do more</string>
+    <string name="power_header_title">Power &amp; flashlight</string>
+    <string name="power_header_summary">Light up the dark and tweak power</string>
     <string name="dialer_header">Telefon &amp; uppringare</string>
     <string name="dialer_header_summary">Lite hjälp för dina telefonsamtal</string>
     <string name="misc_header">Diverse</string>
@@ -61,6 +69,21 @@
     <string name="pm_header_summary">Bypass säkerhetskontroller för apk filer</string>
     <string name="hotspot_header">Bärbar hotspot</string>
     <string name="hotspot_header_summary">Om du gillar dolda WiFi-saker</string>
+    <!--Section titles for reorganized menus-->
+    <string name="aod_doze_category">Always-on display</string>
+    <string name="display_brightness_resolution_category">Brightness &amp; resolution</string>
+    <string name="display_layout_category">Screen &amp; windows</string>
+    <string name="display_capture_category">Screen capture</string>
+    <string name="gestures_screen_wake_category">Screen &amp; ambient gestures</string>
+    <string name="gestures_homescreen_category">Pixel Launcher</string>
+    <string name="home_double_tap_action_title">Double-tap home screen</string>
+    <string name="home_double_tap_action_summary">Applies only to Pixel Launcher</string>
+    <string name="expand_qs">Open quick settings</string>
+    <string name="gestures_hardware_torch_category">Flashlight shortcut</string>
+    <string name="power_charging_category">Power &amp; charging</string>
+    <string name="power_flashlight_category">Flashlight</string>
+    <string name="sound_media_category">Sound &amp; media</string>
+    <string name="system_tools_category">System &amp; developer tools</string>
     <!-- Hotspot settings-->
     <string name="hotspot_hide_ssid_title">Dölj SSID</string>
     <string name="hotspot_inactivity_timeout_title">Timeout för inaktivitet</string>
@@ -299,6 +322,8 @@
     <string name="allow_all_screen_rotations">Tvinga upp alla skärmrotationer</string>
     <string name="allow_all_screen_rotations_summary">Kommer också att ignorera manuell rotation flytande knapp</string>
     <string name="force_no_cutout">Ignorera kamerautskärningen</string>
+    <string name="hide_app_handle_title">Hide desktop app handle</string>
+    <string name="hide_app_handle_summary">Hides the desktop-windowing pill handle drawn at the top of apps</string>
     <string name="clear_all_reposition_title">Lägg till en tillgänglig rensa-allt-knapp på sidan Senaste</string>
     <string name="force_themed_icons_title">Auto-generate missing themed icons</string>
     <string name="force_themed_icons_summary">Pixel launcher only</string>
@@ -416,7 +441,7 @@
     <string name="menu_updates">Uppdateringar</string>
     <string name="monitoring_category_title">Övervakningsalternativ</string>
     <string name="netstat_header">Inställningar för nätverksstatistik</string>
-    <string name="string_formatter_manual_body_v3">Utöver den normala texten finns även dynamiska variabler tillgängliga, som datum, dataanvändning och temperatur:\n\n$G\&lt;format\&gt; : gregorianskt datum, baserat på format*\n$P&lt;format&gt; : persiskt datum, baserat på format*\n$Nrx : Totalt antal nedladdningar under angiven period ** ***\n$Ntx: Totalt antal uppladdningar under angiven period ** ***\n$Nall : Total trafik under angiven period ** ***\n$Nssid : WiFi SSID-namn (om tillämpligt)\n\n$T\&lt;format\&gt;[interval] : Temperatur; \nformat kan vara b (för batteri), c (för CPU), g (för GPU) och s (för hud) \nSlutligen finns det VALFRITT antal uppdateringsintervall i sekunder (standard: 60 sekunder)\n\n*för format dokumentation, sök efter \"Java Date Format\"\n**Du kan ange statistikperioden i PixelXpert/Övrigt meny/Nätverksstatistikinställningar\n***Om du ersätter $N med $Nc får du med mobildatastatistik (t.ex. $Ncrx istället för Nrx )</string>
+    <string name="string_formatter_manual_body_v3">In addition to the normal text, dynamic variables are also available, like Date, Data usage and Temperature:\n\n$G\&lt;format\&gt; : Gregorian date, based on format*\n$P&lt;format&gt; : Persian date, based on format*\n$Nrx : Total Downloads in specified period ** ***\n$Ntx: Total Uploads in specified period ** ***\n$Nall : Total Traffic in specified period ** ***\n$Nssid : WiFi SSID name (if applicable)\n\n$T\&lt;format\&gt;[interval] : Temperature; \nformat can be b (for battery), c (for CPU), g (for GPU) and s (for skin) \nLastly, there is OPTIONAL number of update interval in seconds (default: 60 seconds)\n\n*for format documentation, search for \"Java Date Format\"\n**You can specify the statistics period in PixelXpert-Next/Status bar/Network statistics settings\n***If you replace $N with $Nc you will get with mobile data statistics (e.g. $Ncrx instead of Nrx)</string>
     <string name="update_channel_name">Uppdateringar</string>
     <string name="download_channel_name">Nedladdningar</string>
     <string name="assets_download_title">Laddar ner filer</string>

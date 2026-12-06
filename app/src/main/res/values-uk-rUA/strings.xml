@@ -51,6 +51,14 @@
     <string name="statusbar_header_summary">Тонка смужка, яка показує корисні дані</string>
     <string name="nav_header">Панель навігації</string>
     <string name="nav_header_summary">Змінюйте спосіб навігації в застосунках</string>
+    <string name="notifications_header_title">Sound &amp; notifications</string>
+    <string name="notifications_header_summary">Keep the pings and volume in check</string>
+    <string name="display_header_title">Display</string>
+    <string name="display_header_summary">Bend the screen to your will</string>
+    <string name="gestures_header_title">Gestures &amp; buttons</string>
+    <string name="gestures_header_summary">Make your taps and keys do more</string>
+    <string name="power_header_title">Power &amp; flashlight</string>
+    <string name="power_header_summary">Light up the dark and tweak power</string>
     <string name="dialer_header">Номеронабирач телефону &amp;</string>
     <string name="dialer_header_summary">Трохи допомоги для телефонних дзвінків</string>
     <string name="misc_header">Різне</string>
@@ -61,6 +69,21 @@
     <string name="pm_header_summary">Обхід перевірок безпеки для apk-файлів</string>
     <string name="hotspot_header">Портативна точка доступу</string>
     <string name="hotspot_header_summary">Якщо ви любите прихований Wi-Fi</string>
+    <!--Section titles for reorganized menus-->
+    <string name="aod_doze_category">Always-on display</string>
+    <string name="display_brightness_resolution_category">Brightness &amp; resolution</string>
+    <string name="display_layout_category">Screen &amp; windows</string>
+    <string name="display_capture_category">Screen capture</string>
+    <string name="gestures_screen_wake_category">Screen &amp; ambient gestures</string>
+    <string name="gestures_homescreen_category">Pixel Launcher</string>
+    <string name="home_double_tap_action_title">Double-tap home screen</string>
+    <string name="home_double_tap_action_summary">Applies only to Pixel Launcher</string>
+    <string name="expand_qs">Open quick settings</string>
+    <string name="gestures_hardware_torch_category">Flashlight shortcut</string>
+    <string name="power_charging_category">Power &amp; charging</string>
+    <string name="power_flashlight_category">Flashlight</string>
+    <string name="sound_media_category">Sound &amp; media</string>
+    <string name="system_tools_category">System &amp; developer tools</string>
     <!-- Hotspot settings-->
     <string name="hotspot_hide_ssid_title">Приховати SSID</string>
     <string name="hotspot_inactivity_timeout_title">Тайм-аут бездіяльності</string>
@@ -299,6 +322,8 @@
     <string name="allow_all_screen_rotations">Примусово розблокувати всі повороти екрана</string>
     <string name="allow_all_screen_rotations_summary">Також ігноруватиме плаваючу кнопку ручного обертання</string>
     <string name="force_no_cutout">Не звертайте уваги на виріз камери</string>
+    <string name="hide_app_handle_title">Hide desktop app handle</string>
+    <string name="hide_app_handle_summary">Hides the desktop-windowing pill handle drawn at the top of apps</string>
     <string name="clear_all_reposition_title">Додайте доступну кнопку очищення всього на сторінку останніх</string>
     <string name="force_themed_icons_title">Автогенерування відсутніх тематичних іконок</string>
     <string name="force_themed_icons_summary">Тільки для Pixel Launcher</string>
@@ -416,7 +441,7 @@
     <string name="menu_updates">Оновлення програм</string>
     <string name="monitoring_category_title">Налаштування моніторингу</string>
     <string name="netstat_header">Налаштування мережевої статистики</string>
-    <string name="string_formatter_manual_body_v3">Окрім звичайного тексту, також доступні динамічні змінні, як-от дата, використання даних і температура:\n\n$G\&lt;format\&gt; : григоріанська дата на основі формату*\n$P&lt;format&gt; : перська дата на основі формату*\n$Nrx : загальна кількість завантажень за вказаний період ** ***\n$Ntx: Загальна кількість завантажень за вказаний період ** ***\n$Nall : Загальний трафік за вказаний період ** ***\n$Nssid : Назва SSID WiFi (якщо застосовно)\n\n$T\&lt;format\&gt;[interval] : Температура; \nформат може бути b (для батареї), c (для процесора), g (для графічного процесора) і s (для оболонки) \nНарешті, є НЕОБОВ’ЯЗКОВО кількість інтервалу оновлення в секундах (за замовчуванням: 60 секунд)\n\n*для формату документація, знайдіть «Формат дати Java»\n**Ви можете вказати період статистики в меню PixelXpert/Різне/Налаштування статистики мережі\n***Якщо ви заміните $N на $Nc , ви отримаєте статистику мобільних даних (наприклад, $Ncrx замість Nrx )</string>
+    <string name="string_formatter_manual_body_v3">In addition to the normal text, dynamic variables are also available, like Date, Data usage and Temperature:\n\n$G\&lt;format\&gt; : Gregorian date, based on format*\n$P&lt;format&gt; : Persian date, based on format*\n$Nrx : Total Downloads in specified period ** ***\n$Ntx: Total Uploads in specified period ** ***\n$Nall : Total Traffic in specified period ** ***\n$Nssid : WiFi SSID name (if applicable)\n\n$T\&lt;format\&gt;[interval] : Temperature; \nformat can be b (for battery), c (for CPU), g (for GPU) and s (for skin) \nLastly, there is OPTIONAL number of update interval in seconds (default: 60 seconds)\n\n*for format documentation, search for \"Java Date Format\"\n**You can specify the statistics period in PixelXpert-Next/Status bar/Network statistics settings\n***If you replace $N with $Nc you will get with mobile data statistics (e.g. $Ncrx instead of Nrx)</string>
     <string name="update_channel_name">Оновлення</string>
     <string name="download_channel_name">Завантаження</string>
     <string name="assets_download_title">Завантаження файлів</string>

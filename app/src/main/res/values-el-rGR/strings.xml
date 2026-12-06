@@ -51,6 +51,14 @@
     <string name="statusbar_header_summary">Αυτή η λεπτή μπάρα που δείχνει χρήσιμα δεδομένα</string>
     <string name="nav_header">Μπάρα πλοήγησης</string>
     <string name="nav_header_summary">Αλλάξτε τον τρόπο με τον οποίο περιηγείστε στις εφαρμογές</string>
+    <string name="notifications_header_title">Sound &amp; notifications</string>
+    <string name="notifications_header_summary">Keep the pings and volume in check</string>
+    <string name="display_header_title">Display</string>
+    <string name="display_header_summary">Bend the screen to your will</string>
+    <string name="gestures_header_title">Gestures &amp; buttons</string>
+    <string name="gestures_header_summary">Make your taps and keys do more</string>
+    <string name="power_header_title">Power &amp; flashlight</string>
+    <string name="power_header_summary">Light up the dark and tweak power</string>
     <string name="dialer_header">Τηλέφωνο &amp; dialer</string>
     <string name="dialer_header_summary">Ένα κομμάτι βοήθειας για τις κλήσεις σας</string>
     <string name="misc_header">Διάφορα</string>
@@ -61,6 +69,21 @@
     <string name="pm_header_summary">Παράκαμψη ελέγχων ασφαλείας για αρχεία apk</string>
     <string name="hotspot_header">Φορητό hotspot</string>
     <string name="hotspot_header_summary">Αν βρίσκεστε σε κρυμμένα πράγματα WiFi</string>
+    <!--Section titles for reorganized menus-->
+    <string name="aod_doze_category">Always-on display</string>
+    <string name="display_brightness_resolution_category">Brightness &amp; resolution</string>
+    <string name="display_layout_category">Screen &amp; windows</string>
+    <string name="display_capture_category">Screen capture</string>
+    <string name="gestures_screen_wake_category">Screen &amp; ambient gestures</string>
+    <string name="gestures_homescreen_category">Pixel Launcher</string>
+    <string name="home_double_tap_action_title">Double-tap home screen</string>
+    <string name="home_double_tap_action_summary">Applies only to Pixel Launcher</string>
+    <string name="expand_qs">Open quick settings</string>
+    <string name="gestures_hardware_torch_category">Flashlight shortcut</string>
+    <string name="power_charging_category">Power &amp; charging</string>
+    <string name="power_flashlight_category">Flashlight</string>
+    <string name="sound_media_category">Sound &amp; media</string>
+    <string name="system_tools_category">System &amp; developer tools</string>
     <!-- Hotspot settings-->
     <string name="hotspot_hide_ssid_title">Απόκρυψη SSID</string>
     <string name="hotspot_inactivity_timeout_title">Χρονικό όριο αδράνειας</string>
@@ -299,6 +322,8 @@
     <string name="allow_all_screen_rotations">Αναγκαστικό ξεκλείδωμα όλων των περιστροφών οθόνης</string>
     <string name="allow_all_screen_rotations_summary">Θα αγνοήσει επίσης το αιωρούμενο κουμπί χειροκίνητης περιστροφής</string>
     <string name="force_no_cutout">Αγνοήστε την αποκοπή της κάμερας</string>
+    <string name="hide_app_handle_title">Hide desktop app handle</string>
+    <string name="hide_app_handle_summary">Hides the desktop-windowing pill handle drawn at the top of apps</string>
     <string name="clear_all_reposition_title">Προσθέστε ένα προσβάσιμο κουμπί διαγραφής όλων στη σελίδα πρόσφατων</string>
     <string name="force_themed_icons_title">Auto-generate missing themed icons</string>
     <string name="force_themed_icons_summary">Pixel launcher only</string>
@@ -416,7 +441,7 @@
     <string name="menu_updates">Ενημερώσεις</string>
     <string name="monitoring_category_title">Επιλογές παρακολούθησης</string>
     <string name="netstat_header">Ρυθμίσεις στατιστικών στοιχείων δικτύου</string>
-    <string name="string_formatter_manual_body_v3">Εκτός από το κανονικό κείμενο, είναι επίσης διαθέσιμες δυναμικές μεταβλητές, όπως Ημερομηνία, Χρήση δεδομένων και Θερμοκρασία:\n\n$G\&lt;format\&gt; : Γρηγοριανή ημερομηνία, με βάση τη μορφή*\n$P&lt;format&gt; : περσική ημερομηνία, με βάση τη μορφή*\n$Nrx : Συνολικές λήψεις σε καθορισμένη περίοδο ** ***\n$Ntx: Συνολικές μεταφορτώσεις σε καθορισμένη περίοδο ** ***\n$Nall : Συνολική επισκεψιμότητα σε καθορισμένη περίοδο ** ***\n$Nssid : Όνομα SSID WiFi (εάν υπάρχει)\n\n$T\&lt;format\&gt;[interval] : Θερμοκρασία; Η μορφή \nμπορεί να είναι b (για μπαταρία), c (για CPU), g (για GPU) και s (για δέρμα) \nΤέλος, υπάρχει ΠΡΟΑΙΡΕΤΙΚΟΣ αριθμός διαστήματος ενημέρωσης σε δευτερόλεπτα (προεπιλογή: 60 δευτερόλεπτα)\n\n*για μορφή τεκμηρίωση, αναζήτηση για \"Μορφή ημερομηνίας Java\"\n**Μπορείτε να καθορίσετε την περίοδο στατιστικών στοιχείων στο μενού PixelXpert/Διάφορα/Ρυθμίσεις στατιστικών δικτύου\n***Εάν αντικαταστήσετε $N με $Nc , θα λάβετε στατιστικά δεδομένων κινητής τηλεφωνίας (π.χ. $Ncrx αντί για Nrx )</string>
+    <string name="string_formatter_manual_body_v3">In addition to the normal text, dynamic variables are also available, like Date, Data usage and Temperature:\n\n$G\&lt;format\&gt; : Gregorian date, based on format*\n$P&lt;format&gt; : Persian date, based on format*\n$Nrx : Total Downloads in specified period ** ***\n$Ntx: Total Uploads in specified period ** ***\n$Nall : Total Traffic in specified period ** ***\n$Nssid : WiFi SSID name (if applicable)\n\n$T\&lt;format\&gt;[interval] : Temperature; \nformat can be b (for battery), c (for CPU), g (for GPU) and s (for skin) \nLastly, there is OPTIONAL number of update interval in seconds (default: 60 seconds)\n\n*for format documentation, search for \"Java Date Format\"\n**You can specify the statistics period in PixelXpert-Next/Status bar/Network statistics settings\n***If you replace $N with $Nc you will get with mobile data statistics (e.g. $Ncrx instead of Nrx)</string>
     <string name="update_channel_name">Ενημερώσεις</string>
     <string name="download_channel_name">Λήψεις</string>
     <string name="assets_download_title">Λήψη Αρχείων</string>

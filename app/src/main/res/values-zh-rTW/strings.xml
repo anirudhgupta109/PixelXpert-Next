@@ -51,6 +51,14 @@
     <string name="statusbar_header_summary">顯示實用資訊的細欄</string>
     <string name="nav_header">導航欄</string>
     <string name="nav_header_summary">改變您導覽應用程式的方式</string>
+    <string name="notifications_header_title">Sound &amp; notifications</string>
+    <string name="notifications_header_summary">Keep the pings and volume in check</string>
+    <string name="display_header_title">Display</string>
+    <string name="display_header_summary">Bend the screen to your will</string>
+    <string name="gestures_header_title">Gestures &amp; buttons</string>
+    <string name="gestures_header_summary">Make your taps and keys do more</string>
+    <string name="power_header_title">Power &amp; flashlight</string>
+    <string name="power_header_summary">Light up the dark and tweak power</string>
     <string name="dialer_header">Phone &amp; dialer</string>
     <string name="dialer_header_summary">為通話功能提供一些選項</string>
     <string name="misc_header">雜項</string>
@@ -61,6 +69,21 @@
     <string name="pm_header_summary">繞過APK安全性檢查</string>
     <string name="hotspot_header">無線基地台</string>
     <string name="hotspot_header_summary">隱藏Wi-Fi SSID等設定</string>
+    <!--Section titles for reorganized menus-->
+    <string name="aod_doze_category">Always-on display</string>
+    <string name="display_brightness_resolution_category">Brightness &amp; resolution</string>
+    <string name="display_layout_category">Screen &amp; windows</string>
+    <string name="display_capture_category">Screen capture</string>
+    <string name="gestures_screen_wake_category">Screen &amp; ambient gestures</string>
+    <string name="gestures_homescreen_category">Pixel Launcher</string>
+    <string name="home_double_tap_action_title">Double-tap home screen</string>
+    <string name="home_double_tap_action_summary">Applies only to Pixel Launcher</string>
+    <string name="expand_qs">Open quick settings</string>
+    <string name="gestures_hardware_torch_category">Flashlight shortcut</string>
+    <string name="power_charging_category">Power &amp; charging</string>
+    <string name="power_flashlight_category">Flashlight</string>
+    <string name="sound_media_category">Sound &amp; media</string>
+    <string name="system_tools_category">System &amp; developer tools</string>
     <!-- Hotspot settings-->
     <string name="hotspot_hide_ssid_title">隱藏 SSID</string>
     <string name="hotspot_inactivity_timeout_title">自動關閉時間</string>
@@ -299,6 +322,8 @@
     <string name="allow_all_screen_rotations">解除全螢幕旋轉</string>
     <string name="allow_all_screen_rotations_summary">將同時無視手動旋轉懸浮鈕</string>
     <string name="force_no_cutout">無視螢幕開孔</string>
+    <string name="hide_app_handle_title">Hide desktop app handle</string>
+    <string name="hide_app_handle_summary">Hides the desktop-windowing pill handle drawn at the top of apps</string>
     <string name="clear_all_reposition_title">在最近任務右側「清除所有」按鈕</string>
     <string name="force_themed_icons_title">自動生成缺少的主題圖示</string>
     <string name="force_themed_icons_summary">僅 Pixel 啟動器</string>
@@ -416,7 +441,7 @@
     <string name="menu_updates">App 更新</string>
     <string name="monitoring_category_title">監控選項</string>
     <string name="netstat_header">網路統計設定</string>
-    <string name="string_formatter_manual_body_v3">除了普通文字之外，還可以使用動態變量，例如日期、資料使用情況和溫度：\n\n$G\&lt;format\&gt; ：公曆日期，基於格式*\n$P&lt;format&gt; ：波斯日期，基於格式*\n$Nrx ：下載總量指定時間段內的總上傳量** ***\n$Ntx：指定時間內的總上傳量 ** ***\n$Nall ：指定時間內的總流量 ** ***\n$Nssid ：WiFi SSID 名稱（如適用）\n\n$T\&lt;format\&gt;[interval] ： 溫度; \n格式可以是 b（針對電池）、c（針對 CPU）、g（針對 GPU）和 s（針對皮膚） \n最後，還有可選的更新間隔數（以秒為單位）（預設值：60 秒)\n\n*針對格式文檔，搜尋「Java 日期格式」\n**您可以在 PixelXpert/雜項選單/網路統計設定中指定統計週期\n***如果將 $N 替換為 $Nc ，您將獲得移動資料統計信息（例如 $Ncrx 而不是 Nrx ）</string>
+    <string name="string_formatter_manual_body_v3">In addition to the normal text, dynamic variables are also available, like Date, Data usage and Temperature:\n\n$G\&lt;format\&gt; : Gregorian date, based on format*\n$P&lt;format&gt; : Persian date, based on format*\n$Nrx : Total Downloads in specified period ** ***\n$Ntx: Total Uploads in specified period ** ***\n$Nall : Total Traffic in specified period ** ***\n$Nssid : WiFi SSID name (if applicable)\n\n$T\&lt;format\&gt;[interval] : Temperature; \nformat can be b (for battery), c (for CPU), g (for GPU) and s (for skin) \nLastly, there is OPTIONAL number of update interval in seconds (default: 60 seconds)\n\n*for format documentation, search for \"Java Date Format\"\n**You can specify the statistics period in PixelXpert-Next/Status bar/Network statistics settings\n***If you replace $N with $Nc you will get with mobile data statistics (e.g. $Ncrx instead of Nrx)</string>
     <string name="update_channel_name">更新</string>
     <string name="download_channel_name">下載</string>
     <string name="assets_download_title">檔案下載中</string>

@@ -51,6 +51,14 @@
     <string name="statusbar_header_summary">Cette fine barre qui montre des données utiles</string>
     <string name="nav_header">Barre de navigation</string>
     <string name="nav_header_summary">Changez la façon dont vous naviguez à travers les applications</string>
+    <string name="notifications_header_title">Sound &amp; notifications</string>
+    <string name="notifications_header_summary">Keep the pings and volume in check</string>
+    <string name="display_header_title">Display</string>
+    <string name="display_header_summary">Bend the screen to your will</string>
+    <string name="gestures_header_title">Gestures &amp; buttons</string>
+    <string name="gestures_header_summary">Make your taps and keys do more</string>
+    <string name="power_header_title">Power &amp; flashlight</string>
+    <string name="power_header_summary">Light up the dark and tweak power</string>
     <string name="dialer_header">Numéroteur du téléphone &amp;</string>
     <string name="dialer_header_summary">Un peu d\'aide pour vos appels téléphoniques</string>
     <string name="misc_header">Divers</string>
@@ -61,6 +69,21 @@
     <string name="pm_header_summary">Outrepasser les contrôles de sécurité pour les fichiers apk</string>
     <string name="hotspot_header">Un hotspot portable</string>
     <string name="hotspot_header_summary">Si vous êtes dans des trucs WiFi cachés</string>
+    <!--Section titles for reorganized menus-->
+    <string name="aod_doze_category">Always-on display</string>
+    <string name="display_brightness_resolution_category">Brightness &amp; resolution</string>
+    <string name="display_layout_category">Screen &amp; windows</string>
+    <string name="display_capture_category">Screen capture</string>
+    <string name="gestures_screen_wake_category">Screen &amp; ambient gestures</string>
+    <string name="gestures_homescreen_category">Pixel Launcher</string>
+    <string name="home_double_tap_action_title">Double-tap home screen</string>
+    <string name="home_double_tap_action_summary">Applies only to Pixel Launcher</string>
+    <string name="expand_qs">Open quick settings</string>
+    <string name="gestures_hardware_torch_category">Flashlight shortcut</string>
+    <string name="power_charging_category">Power &amp; charging</string>
+    <string name="power_flashlight_category">Flashlight</string>
+    <string name="sound_media_category">Sound &amp; media</string>
+    <string name="system_tools_category">System &amp; developer tools</string>
     <!-- Hotspot settings-->
     <string name="hotspot_hide_ssid_title">Masquer le SSID</string>
     <string name="hotspot_inactivity_timeout_title">Délai d\'inactivité</string>
@@ -299,6 +322,8 @@
     <string name="allow_all_screen_rotations">Autoriser l’utilisation de toutes les orientations d’écran</string>
     <string name="allow_all_screen_rotations_summary">Ignorera le bouton de changement d’orientation</string>
     <string name="force_no_cutout">Ne pas prendre en compte l’encoche de l’appareil photo</string>
+    <string name="hide_app_handle_title">Hide desktop app handle</string>
+    <string name="hide_app_handle_summary">Hides the desktop-windowing pill handle drawn at the top of apps</string>
     <string name="clear_all_reposition_title">Ajouter un bouton pour retirer toutes les applications récentes facilement</string>
     <string name="force_themed_icons_title">Générer automatiquement les icônes de thème manquantes</string>
     <string name="force_themed_icons_summary">Pixel Launcher uniquement</string>
@@ -416,7 +441,7 @@
     <string name="menu_updates">Mise à jour de l’application</string>
     <string name="monitoring_category_title">Options du moniteur</string>
     <string name="netstat_header">Préférences des statistiques du réseau</string>
-    <string name="string_formatter_manual_body_v3">En plus du texte normal, des variables dynamiques sont également disponibles, comme la date, l\'utilisation des données et la température :\n\n$G\&lt;format\&gt;  : Date grégorienne, basée sur le format*\n$P&lt;format&gt;  : Date persane, basée sur le format*\n$Nrx  : Nombre total de téléchargements dans la période spécifiée ** ***\n$Ntx: Total des envois de données dans la période spécifiée ** ***\n$Nall : Trafic total dans la période spécifiée ** ***\n$Nssid : Nom SSID WiFi (le cas échéant)\n\n$T\&lt;format\&gt;[interval] : Température; \nle format peut être b (pour la batterie), c (pour le CPU), g (pour le GPU) et s (pour le skin) \nEnfin, il existe un nombre OPTIONNEL d\'intervalle de mise à jour en secondes (par défaut : 60 secondes)\n\n*Pour la documentation sur le format, recherchez \"Java Date Format\"\n**Vous pouvez spécifier la période des statistiques dans PixelXpert/Menu Divers/Paramètres des statistiques réseau\n***Si vous remplacez $N par $Nc , vous obtiendrez des statistiques sur les données mobiles (par exemple $Ncrx au lieu de Nrx )</string>
+    <string name="string_formatter_manual_body_v3">In addition to the normal text, dynamic variables are also available, like Date, Data usage and Temperature:\n\n$G\&lt;format\&gt; : Gregorian date, based on format*\n$P&lt;format&gt; : Persian date, based on format*\n$Nrx : Total Downloads in specified period ** ***\n$Ntx: Total Uploads in specified period ** ***\n$Nall : Total Traffic in specified period ** ***\n$Nssid : WiFi SSID name (if applicable)\n\n$T\&lt;format\&gt;[interval] : Temperature; \nformat can be b (for battery), c (for CPU), g (for GPU) and s (for skin) \nLastly, there is OPTIONAL number of update interval in seconds (default: 60 seconds)\n\n*for format documentation, search for \"Java Date Format\"\n**You can specify the statistics period in PixelXpert-Next/Status bar/Network statistics settings\n***If you replace $N with $Nc you will get with mobile data statistics (e.g. $Ncrx instead of Nrx)</string>
     <string name="update_channel_name">Mises à jour</string>
     <string name="download_channel_name">Téléchargements</string>
     <string name="assets_download_title">Téléchargement des fichiers</string>

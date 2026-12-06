@@ -51,6 +51,14 @@
     <string name="statusbar_header_summary">Die dunne balk die nuttige gegevens laat zien</string>
     <string name="nav_header">Navigatie bar</string>
     <string name="nav_header_summary">Verander de manier waarop u navigeert door apps</string>
+    <string name="notifications_header_title">Sound &amp; notifications</string>
+    <string name="notifications_header_summary">Keep the pings and volume in check</string>
+    <string name="display_header_title">Display</string>
+    <string name="display_header_summary">Bend the screen to your will</string>
+    <string name="gestures_header_title">Gestures &amp; buttons</string>
+    <string name="gestures_header_summary">Make your taps and keys do more</string>
+    <string name="power_header_title">Power &amp; flashlight</string>
+    <string name="power_header_summary">Light up the dark and tweak power</string>
     <string name="dialer_header">Telefoon &amp; kiezer</string>
     <string name="dialer_header_summary">Een beetje hulp voor je telefoongesprekken</string>
     <string name="misc_header">Diversen</string>
@@ -61,6 +69,21 @@
     <string name="pm_header_summary">Beveiligingscontroles voor apkbestanden omzeilen</string>
     <string name="hotspot_header">Draagbare hotspot</string>
     <string name="hotspot_header_summary">Als je verborgen wifi-spullen hebt</string>
+    <!--Section titles for reorganized menus-->
+    <string name="aod_doze_category">Always-on display</string>
+    <string name="display_brightness_resolution_category">Brightness &amp; resolution</string>
+    <string name="display_layout_category">Screen &amp; windows</string>
+    <string name="display_capture_category">Screen capture</string>
+    <string name="gestures_screen_wake_category">Screen &amp; ambient gestures</string>
+    <string name="gestures_homescreen_category">Pixel Launcher</string>
+    <string name="home_double_tap_action_title">Double-tap home screen</string>
+    <string name="home_double_tap_action_summary">Applies only to Pixel Launcher</string>
+    <string name="expand_qs">Open quick settings</string>
+    <string name="gestures_hardware_torch_category">Flashlight shortcut</string>
+    <string name="power_charging_category">Power &amp; charging</string>
+    <string name="power_flashlight_category">Flashlight</string>
+    <string name="sound_media_category">Sound &amp; media</string>
+    <string name="system_tools_category">System &amp; developer tools</string>
     <!-- Hotspot settings-->
     <string name="hotspot_hide_ssid_title">SSID verbergen</string>
     <string name="hotspot_inactivity_timeout_title">Time-out voor inactiviteit</string>
@@ -299,6 +322,8 @@
     <string name="allow_all_screen_rotations">Ontgrendel alle schermrotaties geforceerd</string>
     <string name="allow_all_screen_rotations_summary">Zal ook de zwevende knop voor handmatige rotatie negeren</string>
     <string name="force_no_cutout">Negeer de camera-uitsparing</string>
+    <string name="hide_app_handle_title">Hide desktop app handle</string>
+    <string name="hide_app_handle_summary">Hides the desktop-windowing pill handle drawn at the top of apps</string>
     <string name="clear_all_reposition_title">Voeg een toegankelijke \'Alles wissen\'-knop toe aan de recentspagina</string>
     <string name="force_themed_icons_title">Auto-generate missing themed icons</string>
     <string name="force_themed_icons_summary">Pixel launcher only</string>
@@ -416,7 +441,7 @@
     <string name="menu_updates">App-updates</string>
     <string name="monitoring_category_title">Bewakingsopties</string>
     <string name="netstat_header">Instellingen voor netwerkstatistieken</string>
-    <string name="string_formatter_manual_body_v3">Naast de normale tekst zijn er ook dynamische variabelen beschikbaar, zoals Datum, Datagebruik en Temperatuur:\n\n$G\&lt;format\&gt; : Gregoriaanse datum, gebaseerd op formaat*\n$P&lt;format&gt; : Perzische datum, gebaseerd op formaat*\n$Nrx : Totaal aantal downloads in gespecificeerde periode ** ***\n$Ntx: Totaal aantal uploads in gespecificeerde periode ** ***\n$Nall : Totaal verkeer in gespecificeerde periode ** ***\n$Nssid : WiFi SSID-naam (indien van toepassing)\n\n$T\&lt;format\&gt;[interval] : Temperatuur; \nHet formaat kan b (voor batterij), c (voor CPU), g (voor GPU) en s (voor skin) zijn \nTen slotte is er een OPTIONEEL aantal update-intervallen in seconden (standaard: 60 seconden)\n\n*voor formaat documentatie, zoek naar \"Java Date Format\"\n**U kunt de statistiekperiode specificeren in PixelXpert/Diversenmenu/Netwerkstatistiekinstellingen\n***Als u $N vervangt door $Nc , krijgt u mobiele datastatistieken (bijv. $Ncrx in plaats van Nrx )</string>
+    <string name="string_formatter_manual_body_v3">In addition to the normal text, dynamic variables are also available, like Date, Data usage and Temperature:\n\n$G\&lt;format\&gt; : Gregorian date, based on format*\n$P&lt;format&gt; : Persian date, based on format*\n$Nrx : Total Downloads in specified period ** ***\n$Ntx: Total Uploads in specified period ** ***\n$Nall : Total Traffic in specified period ** ***\n$Nssid : WiFi SSID name (if applicable)\n\n$T\&lt;format\&gt;[interval] : Temperature; \nformat can be b (for battery), c (for CPU), g (for GPU) and s (for skin) \nLastly, there is OPTIONAL number of update interval in seconds (default: 60 seconds)\n\n*for format documentation, search for \"Java Date Format\"\n**You can specify the statistics period in PixelXpert-Next/Status bar/Network statistics settings\n***If you replace $N with $Nc you will get with mobile data statistics (e.g. $Ncrx instead of Nrx)</string>
     <string name="update_channel_name">Updates</string>
     <string name="download_channel_name">downloads</string>
     <string name="assets_download_title">Bestanden downloaden</string>
