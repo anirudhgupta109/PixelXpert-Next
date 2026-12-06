@@ -1,3 +1,13 @@
+**6.1.7**  
+- Allow hiding desktop app handle for tablets (and foldables)
+- Re-organize the app menus into a cleaner layout (I hated how everything was getting dumped into Miscellaneous)
+- Fix keyboard cursor controls being stuck on screen (also re-wrote the mod into a nicer approach)
+- Add double tap gesture on Pixel Launcher home screen
+- Fix power menu crashing SystemUI on some builds
+- Fix system hang -> soft reboot on combinations of screen off gestures and high brightness flash
+- Fix in-app language selection override (the default is still system language)
+- Bringup QS Tile title and summary text scaling for A17
+
 **6.1.6**  
 - Some minor fixes for notification icon limit on AOD
 - Fully rework "Turn off screen on flat surface" and allow configuration of laying flat -> screen off time
