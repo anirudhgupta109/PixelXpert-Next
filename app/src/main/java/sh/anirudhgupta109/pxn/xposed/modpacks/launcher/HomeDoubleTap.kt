@@ -3,7 +3,6 @@ package sh.anirudhgupta109.pxn.xposed.modpacks.launcher
 import android.content.Context
 import android.content.Intent
 import android.provider.MediaStore
-import android.view.GestureDetector
 import android.view.MotionEvent
 import io.github.libxposed.api.XposedModuleInterface
 import sh.anirudhgupta109.pxn.Constants
@@ -38,21 +37,6 @@ class HomeDoubleTap(context: Context) : XposedModPack(context) {
 	private var doubleTapAction = NO_ACTION
 	private var normalState: Any? = null
 	private var afvClass: Class<*>? = null
-	private var activeListener: Any? = null
-
-	private val detector by lazy {
-		GestureDetector(
-			mContext,
-			object : GestureDetector.SimpleOnGestureListener() {
-				override fun onDoubleTapEvent(e: MotionEvent): Boolean {
-					if (e.actionMasked != MotionEvent.ACTION_UP) return false
-					if (activeListener?.let(::isHomeIdle) != true) return false
-					runAction(doubleTapAction)
-					return true
-				}
-			},
-		)
-	}
 
 	override fun onPreferenceUpdated(vararg key: String?) {
 		doubleTapAction = Xprefs.getString("homeDoubleTapAction", "-1")?.trim()?.toIntOrNull() ?: NO_ACTION
@@ -64,15 +48,16 @@ class HomeDoubleTap(context: Context) : XposedModPack(context) {
 		afvClass = ReflectedClass.ofIfPossible("com.android.launcher3.AbstractFloatingView").clazz
 
 		ReflectedClass.of("com.android.launcher3.touch.WorkspaceTouchListener")
-			.after("onTouch")
+			.before("onDoubleTapEvent")
 			.id("pxn-home-double-tap")
 			.run { param ->
 				if (doubleTapAction == NO_ACTION) return@run
+				val event = param.args.getOrNull(0) as? MotionEvent ?: return@run
+				if (event.actionMasked != MotionEvent.ACTION_UP) return@run
 				val listener = param.thisObject ?: return@run
-				val event = param.args.getOrNull(1) as? MotionEvent ?: return@run
 				if (!isHomeIdle(listener)) return@run
-				activeListener = listener
-				detector.onTouchEvent(event)
+				runAction(doubleTapAction)
+				param.setResult(true)
 			}
 	}
 
