@@ -8,6 +8,8 @@ import sh.anirudhgupta109.pxn.xposed.XposedModPack
 import sh.anirudhgupta109.pxn.xposed.annotations.SystemUIModPack
 import sh.anirudhgupta109.pxn.xposed.utils.reflection.ReflectedClass
 import sh.anirudhgupta109.pxn.xposed.utils.reflection.Reflection.callMethod
+import sh.anirudhgupta109.pxn.xposed.utils.reflection.Reflection.callStaticMethod
+import sh.anirudhgupta109.pxn.xposed.utils.reflection.Reflection.findClassIfExists
 import sh.anirudhgupta109.pxn.xposed.utils.reflection.Reflection.getFloatField
 import sh.anirudhgupta109.pxn.xposed.utils.reflection.Reflection.getObjectField
 
@@ -107,11 +109,31 @@ class ThermalProvider(context: Context) : XposedModPack(context) {
 		fun getTemperatureAvgInt(type: Int): Int = Math.round(getTemperatureAvgFloat(type))
 
 		@JvmStatic
-		private fun getTemperatures(type: Int): Array<*> = try {
-			callMethod(thermalService, "getCurrentTemperaturesWithType", type) as? Array<*> ?: emptyArray<Any?>()
-		} catch (ignored: Throwable) {
-			emptyArray<Any?>()
+		private fun getTemperatures(type: Int): Array<*> {
+			if (thermalService == null) {
+				thermalService = resolveThermalService()
+			}
+			return try {
+				callMethod(thermalService, "getCurrentTemperaturesWithType", type) as? Array<*> ?: emptyArray<Any?>()
+			} catch (ignored: Throwable) {
+				emptyArray<Any?>()
+			}
 		}
+
+		// PowerUI.start leaves mThermalService null when thermal warnings are off.
+		@JvmStatic
+		private fun resolveThermalService(): Any? = runCatching {
+			val binder = callStaticMethod(
+				findClassIfExists("android.os.ServiceManager", null),
+				"getService",
+				"thermalservice",
+			) ?: return@runCatching null
+			callStaticMethod(
+				findClassIfExists("android.os.IThermalService\$Stub", null),
+				"asInterface",
+				binder,
+			)
+		}.getOrNull()
 
 		@JvmStatic
 		private fun toFahrenheit(celsius: Float): Float = (celsius * 1.8f) + 32f
