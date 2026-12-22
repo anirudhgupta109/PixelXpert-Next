@@ -616,6 +616,9 @@
     <string name="pinned_adb_port_title">Pinned ADB Port</string>
     <string name="pinned_adb_port_summary">The static port to listen on (default 5555)</string>
 
+    <string name="restart_always_on_vpn_title">Restart always-on VPN</string>
+    <string name="restart_always_on_vpn_summary">Reconnect the always-on VPN when its app crashes or is killed in the background</string>
+
     <string name="qs_brightness_slider_bottom_title">Brightness Slider Below Tiles</string>
     <string name="qs_brightness_slider_bottom_desc">Move the brightness slider below the quick settings tiles</string>
     <string name="qqs_brightness_slider_title">Always Show Brightness Slider</string>
