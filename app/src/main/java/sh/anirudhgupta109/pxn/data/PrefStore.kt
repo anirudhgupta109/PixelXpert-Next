@@ -274,7 +274,7 @@ class PrefStore(context: Context) {
 			return false
 		} ?: return false
 
-		val editor = prefs.edit().clear()
+		val editor = editorWithoutKeys()
 		for ((key, value) in map) {
 			if (key == LEGACY_INIT_MARKER) continue
 			when (value) {
@@ -300,9 +300,20 @@ class PrefStore(context: Context) {
 	 * screen is back on its declared defaults afterwards.
 	 */
 	fun resetAll(): Boolean {
-		val ok = prefs.edit().clear().commit()
+		val ok = editorWithoutKeys().commit()
 		_revision.value++
 		return ok
+	}
+
+	/**
+	 * Starts an edit that removes every stored key.
+	 *
+	 * `clear()` reports one change without a key, which the hooks ignore, so
+	 * they would keep running with the old values. The initialisation marker
+	 * stays because the hooks ignore every change while it is missing.
+	 */
+	private fun editorWithoutKeys(): SharedPreferences.Editor = prefs.edit().apply {
+		prefs.all.keys.filter { it != LEGACY_INIT_MARKER }.forEach(::remove)
 	}
 
 	companion object {
