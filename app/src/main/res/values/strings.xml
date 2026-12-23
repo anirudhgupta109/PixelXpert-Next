@@ -615,6 +615,12 @@
     <string name="pin_wireless_adb_summary">Forward a specific static port to the randomized Wireless Debugging TLS port, allowing easy connections like "adb connect ip:port"</string>
     <string name="pinned_adb_port_title">Pinned ADB Port</string>
     <string name="pinned_adb_port_summary">The static port to listen on (default 5555)</string>
+    <string name="pinned_adb_vpn_only_title">Only accept VPN connections</string>
+    <string name="pinned_adb_vpn_only_summary">Refuse connections to the pinned port that do not arrive through a VPN</string>
+    <string name="pinned_adb_without_wifi_title">Keep wireless debugging on without Wi-Fi</string>
+    <string name="pinned_adb_without_wifi_summary">Stay reachable over a VPN on mobile data. Wi-Fi networks still need to be allowed</string>
+    <string name="pinned_adb_port_unavailable_title">Pinned ADB port unavailable</string>
+    <string name="pinned_adb_port_unavailable_text">Could not listen on port %1$d. Choose another port in PixelXpert-Next</string>
 
     <string name="qs_brightness_slider_bottom_title">Brightness Slider Below Tiles</string>
     <string name="qs_brightness_slider_bottom_desc">Move the brightness slider below the quick settings tiles</string>

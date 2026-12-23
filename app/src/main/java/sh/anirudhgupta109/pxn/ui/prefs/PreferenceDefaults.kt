@@ -175,6 +175,8 @@ val preferenceDefaults: Map<String, String?> = mapOf(
 	"oneFingerPullupEnabled" to "false",
 	"pin_wireless_adb" to "false",
 	"pinned_adb_port" to "5555",
+	"pinned_adb_vpn_only" to "false",
+	"pinned_adb_without_wifi" to "false",
 	"qqs_brightness_slider" to "false",
 	"qs_brightness_slider_bottom" to "false",
 	"qs_layout_order" to "brightness,qs,media",
