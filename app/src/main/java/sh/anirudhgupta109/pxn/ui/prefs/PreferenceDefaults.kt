@@ -179,6 +179,7 @@ val preferenceDefaults: Map<String, String?> = mapOf(
 	"qs_brightness_slider_bottom" to "false",
 	"qs_layout_order" to "brightness,qs,media",
 	"qs_media_player_top" to "false",
+	"restart_always_on_vpn" to "false",
 	"rightSwipeUpAction" to "-1",
 	"rightSwipeUpPercentage" to "25",
 	"shufflePinEnabled" to "false",
