@@ -32,6 +32,12 @@ val misc_prefs: PrefScreen = PrefScreen(
 					summaryOff = R.string.general_off,
 				),
 				SwitchPref(
+					key = "hide_debugging_notifications",
+					title = R.string.hide_debugging_notifications_title,
+					summary = R.string.hide_debugging_notifications_summary,
+					default = "false",
+				),
+				SwitchPref(
 					key = "pin_wireless_adb",
 					title = R.string.pin_wireless_adb_title,
 					summary = R.string.pin_wireless_adb_summary,
