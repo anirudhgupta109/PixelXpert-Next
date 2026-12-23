@@ -136,6 +136,7 @@ val preferenceDefaults: Map<String, String?> = mapOf(
 	"fingerprint_icon_hide" to "false",
 	"force_hotspot" to "false",
 	"force_volte" to "false",
+	"hide_debugging_notifications" to "false",
 	"holdScreenTorchEnabled" to "false",
 	"hotSpotHideSSID" to "false",
 	"homeDoubleTapAction" to "-1",
