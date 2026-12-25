@@ -3,6 +3,9 @@ package sh.anirudhgupta109.pxn.xposed.modpacks.systemui
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
+import android.hardware.camera2.CameraManager
+import android.os.Handler
+import android.os.Looper
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.service.quicksettings.Tile
@@ -46,6 +49,13 @@ class HighBrightnessFlashlightTile(context: Context) : XposedModPack(context) {
 
 	private var mTile: Any? = null
 
+	private val cameraManager = context.getSystemService(CameraManager::class.java)
+
+	// The stock tile, lock screen button and gestures drive the same torch.
+	private val torchCallback = object : CameraManager.TorchCallback() {
+		override fun onTorchModeChanged(cameraId: String, enabled: Boolean) = updateTile()
+	}
+
 	override fun onPreferenceUpdated(vararg key: String?) {
 		// The live tile cannot be re-created by its one-shot `createTile` hook,
 		// so the restored instance is refreshed for this generation instead.
@@ -63,10 +73,13 @@ class HighBrightnessFlashlightTile(context: Context) : XposedModPack(context) {
 	}
 
 	override fun onUnloaded() {
+		cameraManager.unregisterTorchCallback(torchCallback)
 		mTile = null
 	}
 
 	override fun onPackageLoaded(PRParam: XposedModuleInterface.PackageReadyParam) {
+		cameraManager.registerTorchCallback(torchCallback, Handler(Looper.getMainLooper()))
+
 		val CustomTileClass = ReflectedClass.of("com.android.systemui.qs.external.CustomTile")
 		val QSFactoryImplClass = ReflectedClass.of("com.android.systemui.qs.tileimpl.QSFactoryImpl")
 
