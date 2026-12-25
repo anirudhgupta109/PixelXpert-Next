@@ -58,6 +58,12 @@ object Constants {
 	/** Flashlight toggle request used by launcher gestures. */
 	const val ACTION_TORCH: String = "$APPLICATION_ID.ACTION_TORCH"
 
+	/** Carries the high brightness torch level between system_server and SystemUI. */
+	const val ACTION_TORCH_LEVEL: String = "$APPLICATION_ID.ACTION_TORCH_LEVEL"
+
+	/** Last level of the high brightness torch, restored when it is turned on. */
+	const val TORCH_LEVEL_KEY: String = "high_brightness_flashlight_level"
+
 	/**
 	 * App profile switching: the gesture asks for a switch, and the proxy
 	 * answers which profiles are available for the current app.
@@ -81,12 +87,14 @@ object Constants {
 	/**
 	 * Preference keys the Xposed side must never broadcast an update for.
 	 *
-	 * Both are bootloop bookkeeping: relaying them would re-enter
+	 * Two are bootloop bookkeeping: relaying them would re-enter
 	 * `loadEverything` for a change that only matters to
-	 * [sh.anirudhgupta109.pxn.xposed.utils.BootLoopProtector].
+	 * [sh.anirudhgupta109.pxn.xposed.utils.BootLoopProtector]. The torch level is
+	 * saved on every frame of a fade, and reloading every mod pack for each one
+	 * freezes SystemUI.
 	 */
 	val PREF_UPDATE_EXCLUSIONS: List<String> =
-		listOf(LOAD_TIME_KEY_KEY, PACKAGE_STRIKE_KEY_KEY)
+		listOf(LOAD_TIME_KEY_KEY, PACKAGE_STRIKE_KEY_KEY, TORCH_LEVEL_KEY)
 
 	// Update page. The channel id is the key the notifications are posted
 	// under, and the two ids keep the "downloaded" and "failed" notifications

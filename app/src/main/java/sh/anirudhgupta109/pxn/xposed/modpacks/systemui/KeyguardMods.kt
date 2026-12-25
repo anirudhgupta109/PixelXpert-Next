@@ -19,6 +19,7 @@ import io.github.libxposed.api.XposedModuleInterface
 import sh.anirudhgupta109.pxn.xposed.XPrefs.Xprefs
 import sh.anirudhgupta109.pxn.xposed.XposedModPack
 import sh.anirudhgupta109.pxn.xposed.annotations.SystemUIModPack
+import sh.anirudhgupta109.pxn.xposed.utils.HighBrightnessTorchController
 import sh.anirudhgupta109.pxn.xposed.utils.StringFormatter
 import sh.anirudhgupta109.pxn.xposed.utils.SystemUtils
 import sh.anirudhgupta109.pxn.xposed.utils.reflection.HookHelper
@@ -51,6 +52,8 @@ import java.util.regex.Pattern
 class KeyguardMods(context: Context) : XposedModPack(context) {
 
 	companion object {
+		private const val TORCH_STATUS_AVAILABLE_ON = 2 // ICameraServiceListener
+
 		const val EXTRA_MAX_CHARGING_CURRENT = "max_charging_current"
 		const val EXTRA_MAX_CHARGING_VOLTAGE = "max_charging_voltage"
 		const val EXTRA_TEMPERATURE = "temperature"
@@ -238,8 +241,8 @@ class KeyguardMods(context: Context) : XposedModPack(context) {
 			.before("setTorchMode")
 			.run { param ->
 				if (SystemUtils.isInternalTorchCall) return@run
-				if (AnimateFlashlight) {
-					SystemUtils.setFlash(param.args[1] as Boolean, true)
+				if (AnimateFlashlight || SystemUtils.highBrightnessTorch() != null) {
+					SystemUtils.setFlash(param.args[1] as Boolean, AnimateFlashlight)
 					param.setResult(null)
 				}
 			}
@@ -248,12 +251,31 @@ class KeyguardMods(context: Context) : XposedModPack(context) {
 			.before("turnOnTorchWithStrengthLevel")
 			.run { param ->
 				if (SystemUtils.isInternalTorchCall) return@run
-				if (AnimateFlashlight) {
+				val torch = SystemUtils.highBrightnessTorch()
+				val fade = AnimateFlashlight && !SystemUtils.isFlashOn()
+				if (fade || torch != null) {
 					val level = param.args[1] as Int
-					if (!SystemUtils.isFlashOn()) {
-						SystemUtils.setFlash(true, level, true)
-						param.setResult(null)
-					}
+					SystemUtils.setFlash(true, torch?.fromStockBrightness(level) ?: level, fade)
+					param.setResult(null)
+				}
+			}
+
+		ReflectedClass.of(CameraManager::class.java)
+			.before("getTorchStrengthLevel")
+			.run { param ->
+				val torch = HighBrightnessTorchController.getInstance() ?: return@run
+				if (torch.isHolding(param.args[0] as String?)) {
+					param.setResult(torch.getStockBrightness())
+				}
+			}
+
+		// The high brightness torch keeps the camera open, which Android reports as
+		// the flashlight being unavailable and disables every control for it.
+		ReflectedClass.of("android.hardware.camera2.CameraManager\$CameraManagerGlobal")
+			.before("postSingleTorchUpdate")
+			.run { param ->
+				if (HighBrightnessTorchController.getInstance()?.isHolding(param.args[2] as String?) == true) {
+					param.args[3] = TORCH_STATUS_AVAILABLE_ON
 				}
 			}
 

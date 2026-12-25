@@ -117,10 +117,10 @@
 
 		<!-- Quick Settings tiles, in legacy's order. Each class is a manifest
 		     entry point only: SystemUI binds it by name, and the matching
-		     modpack (VolumeTile / CaffeineTile / HighBrightnessFlashlightTile)
+		     modpack (VolumeTile / CaffeineTile)
 		     intercepts the callbacks to do the real work inside the hooked
 		     process. Legacy declares no ACTIVE_TILE or TOGGLEABLE_TILE
-		     meta-data on any of these three, so there is none here either. -->
+		     meta-data on either of these, so there is none here either. -->
 		<service
 			android:name=".service.tileServices.VolumeTileService"
 			android:exported="true"
@@ -136,16 +136,6 @@
 			android:exported="true"
 			android:icon="@drawable/ic_qs_caffeine"
 			android:label="@string/caffeine_tile_title"
-			android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-			<intent-filter>
-				<action android:name="android.service.quicksettings.action.QS_TILE" />
-			</intent-filter>
-		</service>
-		<service
-			android:name=".service.tileServices.HighBrightnessFlashlightTileService"
-			android:exported="true"
-			android:icon="@drawable/ic_qs_flashlight"
-			android:label="@string/high_brightness_flashlight_tile_title"
 			android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
 			<intent-filter>
 				<action android:name="android.service.quicksettings.action.QS_TILE" />

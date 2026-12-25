@@ -112,10 +112,7 @@ class SystemUtils(context: Context) {
 	}
 
 	private fun isTorchOnInternal(initCamera: Boolean = true): Boolean {
-		val hbTorch = HighBrightnessTorchController.getInstance()
-		if (enableHighBrightnessFlashlight &&
-			hbTorch != null && hbTorch.isOn() && hbTorch.isSupported()
-		) {
+		if (highBrightnessTorch()?.isOn() == true) {
 			return true
 		}
 		if (mCameraManager == null && (!initCamera || getCameraManager() == null)) {
@@ -129,16 +126,12 @@ class SystemUtils(context: Context) {
 			return
 		}
 
-		// Hoisted to a local so the three-way chain short-circuits the same way;
-		// getInstance() is a plain field read, so nothing observable moves.
-		val hbTorch = HighBrightnessTorchController.getInstance()
-		if (enableHighBrightnessFlashlight &&
-			hbTorch != null && hbTorch.isSupported()
-		) {
-			if (enabled) {
+		val hbTorch = highBrightnessTorch()
+		if (hbTorch != null) {
+			if (!enabled) {
+				turnOffHighBrightnessTorch(hbTorch)
+			} else if (!hbTorch.isOn()) {
 				hbTorch.toggle()
-			} else {
-				hbTorch.closeCamera()
 			}
 			return
 		}
@@ -155,6 +148,15 @@ class SystemUtils(context: Context) {
 				Logger.log("PixelXpert Error in setting flashlight")
 				Logger.log(t)
 			}
+		}
+	}
+
+	/** Runs on the animator's thread so a fade still in progress cannot relight the torch. */
+	private fun turnOffHighBrightnessTorch(hbTorch: HighBrightnessTorchController) {
+		getCameraManager()
+		mHandler!!.post {
+			mFlashAnimator?.cancel()
+			hbTorch.closeCamera()
 		}
 	}
 
@@ -286,10 +288,8 @@ class SystemUtils(context: Context) {
 	}
 
 	private fun getMaxFlashLevelInternal(): Int {
-		val hbTorch = HighBrightnessTorchController.getInstance()
-		if (enableHighBrightnessFlashlight &&
-			hbTorch != null && hbTorch.isSupported()
-		) {
+		val hbTorch = highBrightnessTorch()
+		if (hbTorch != null) {
 			return hbTorch.getMaxBrightness()
 		}
 		if (maxFlashLevel == -1) {
@@ -311,14 +311,12 @@ class SystemUtils(context: Context) {
 	}
 
 	private fun setFlashLevel(enabled: Boolean, level: Int) {
-		val hbTorch = HighBrightnessTorchController.getInstance()
-		if (enableHighBrightnessFlashlight &&
-			hbTorch != null && hbTorch.isSupported()
-		) {
+		val hbTorch = highBrightnessTorch()
+		if (hbTorch != null) {
 			if (enabled) {
 				hbTorch.setBrightness(level)
 			} else {
-				hbTorch.closeCamera()
+				turnOffHighBrightnessTorch(hbTorch)
 			}
 			return
 		}
@@ -372,7 +370,7 @@ class SystemUtils(context: Context) {
 	}
 
 	private fun toggleFlashInternal(animate: Boolean) {
-		setFlashInternal(!isTorchOn, animate)
+		setFlashInternal(!isTorchOnInternal(), animate)
 	}
 
 	/**
@@ -404,10 +402,8 @@ class SystemUtils(context: Context) {
 	}
 
 	private fun getFlashStrengthInternal(): Int {
-		val hbTorch = HighBrightnessTorchController.getInstance()
-		if (enableHighBrightnessFlashlight &&
-			hbTorch != null && hbTorch.isSupported()
-		) {
+		val hbTorch = highBrightnessTorch()
+		if (hbTorch != null) {
 			return hbTorch.getCurrentBrightness()
 		}
 		val token = android.os.Binder.clearCallingIdentity()
@@ -766,6 +762,12 @@ class SystemUtils(context: Context) {
 
 		@Volatile
 		private var enableHighBrightnessFlashlight = false
+
+		/** The high brightness torch when it is enabled or already lit, null when the stock torch applies. */
+		@JvmStatic
+		fun highBrightnessTorch(): HighBrightnessTorchController? =
+			HighBrightnessTorchController.getInstance()
+				?.takeIf { (enableHighBrightnessFlashlight || it.isOn()) && it.isSupported() }
 
 		/** Caches preferences read on hot paths so hooks never query the content provider. */
 		@JvmStatic

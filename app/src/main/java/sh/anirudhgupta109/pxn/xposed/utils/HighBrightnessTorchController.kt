@@ -1,6 +1,10 @@
 package sh.anirudhgupta109.pxn.xposed.utils
 
+import android.app.Application
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.SurfaceTexture
 import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraCaptureSession
@@ -15,22 +19,32 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
 import android.view.Surface
+import sh.anirudhgupta109.pxn.Constants
 import sh.anirudhgupta109.pxn.xposed.XPrefs
+import sh.anirudhgupta109.pxn.xposed.utils.reflection.HookHelper.callMethod
+import sh.anirudhgupta109.pxn.xposed.utils.reflection.HookHelper.getObjectField
+import sh.anirudhgupta109.pxn.xposed.utils.reflection.ReflectedClass
 import sh.anirudhgupta109.pxn.xposed.utils.toolkit.Logger
 import java.util.Collections
 import java.util.concurrent.Executor
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * Holds the torch open through camera2 while pushing the Google
  * `experimental2020` flashlight brightness keys, which is what lets the panel
  * run brighter than the usual ceiling while the light is on.
  *
+ * Only SystemUI opens the camera, since its own flashlight controls would see a
+ * camera held by another process as busy. Elsewhere, levels are sent to SystemUI,
+ * which reports every change back to system_server.
+ *
  * It is a lazily built singleton: [init] creates the one instance and
  * [getInstance] hands it out (null until [init] has run).
  */
-class HighBrightnessTorchController private constructor(context: Context) {
+class HighBrightnessTorchController private constructor(private val context: Context) {
+	private val ownsCamera = Application.getProcessName() == Constants.SYSTEM_UI_PACKAGE
 	private val cameraManager: CameraManager?
 	private val mainHandler = Handler(Looper.getMainLooper())
 	private val cameraThread = HandlerThread("HighBrightnessTorch")
@@ -41,13 +55,40 @@ class HighBrightnessTorchController private constructor(context: Context) {
 
 	private var cameraId: String? = null
 	private var maxBrightness = -1
+	private var stockMaxBrightness = 1
+
+	@Volatile
 	private var curBrightness = 0
+		set(value) {
+			if (field == value) return
+			field = value
+			// Fades change the level every frame, so updates are batched.
+			if (ownsCamera && !cameraHandler.hasCallbacks(reportLevel)) {
+				cameraHandler.postDelayed(reportLevel, 50)
+			}
+		}
+	private val reportLevel = Runnable { sendLevel(Constants.SYSTEM_FRAMEWORK_PACKAGE) }
+	private val levelReceiver = object : BroadcastReceiver() {
+		override fun onReceive(context: Context, intent: Intent) {
+			val level = intent.getIntExtra(EXTRA_LEVEL, 0)
+			if (ownsCamera) {
+				SystemUtils.setFlash(level > 0, level, false)
+			} else {
+				curBrightness = level
+			}
+		}
+	}
 	private var isActivating = false
 	private var camera: CameraDevice? = null
 	private var session: CameraCaptureSession? = null
 
 	companion object {
 		private var instance: HighBrightnessTorchController? = null
+
+		private const val EXTRA_LEVEL = "level"
+
+		// Held by both processes and never granted to other apps.
+		private const val LEVEL_PERMISSION = "android.permission.STATUS_BAR_SERVICE"
 
 		private const val NS_2020 = "com.google.pixel.experimental2020"
 		private val REQUEST_FLASHLIGHT_BRIGHTNESS =
@@ -83,6 +124,29 @@ class HighBrightnessTorchController private constructor(context: Context) {
 		cameraExecutor = Executor { command -> cameraHandler.post(command) }
 		cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
 		updateCameraDetails()
+		runCatching {
+			context.registerReceiver(
+				levelReceiver,
+				IntentFilter(Constants.ACTION_TORCH_LEVEL),
+				LEVEL_PERMISSION,
+				cameraHandler,
+				Context.RECEIVER_EXPORTED,
+			)
+		}.onFailure { Logger.log(it) }
+		// A restarted SystemUI has lost the camera, so clear the level system_server knows.
+		if (ownsCamera) cameraHandler.post(reportLevel)
+	}
+
+	private fun sendLevel(targetPackage: String) {
+		runCatching {
+			context.sendBroadcast(
+				Intent(Constants.ACTION_TORCH_LEVEL)
+					.setPackage(targetPackage)
+					.addFlags(Intent.FLAG_RECEIVER_FOREGROUND or Intent.FLAG_RECEIVER_REGISTERED_ONLY)
+					.putExtra(EXTRA_LEVEL, curBrightness),
+				LEVEL_PERMISSION,
+			)
+		}.onFailure { Logger.log(it) }
 	}
 
 	private fun updateCameraDetails(): Boolean {
@@ -99,6 +163,7 @@ class HighBrightnessTorchController private constructor(context: Context) {
 							if (max != null && max > 0) {
 								cameraId = id
 								maxBrightness = max
+								stockMaxBrightness = characteristics.get(CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL) ?: 1
 								return true
 							}
 						} catch (e: IllegalArgumentException) {
@@ -131,14 +196,26 @@ class HighBrightnessTorchController private constructor(context: Context) {
 	/** The level currently applied to the torch, or 0 when it is off. */
 	fun getCurrentBrightness(): Int = curBrightness
 
-	/** True while the torch is open or an activation is in flight. */
-	fun isOn(): Boolean = camera != null && (isActivating || curBrightness > 0)
+	/** The current level on the scale of the stock flashlight, whose maximum is lower. */
+	fun getStockBrightness(): Int =
+		max(1, (curBrightness.toFloat() * stockMaxBrightness / maxBrightness).roundToInt())
+
+	/** Converts a level of the stock flashlight to this torch's scale. */
+	fun fromStockBrightness(level: Int): Int =
+		max(1, (level.toFloat() * maxBrightness / stockMaxBrightness).roundToInt())
+
+	/** True while the torch is lit or being opened. */
+	fun isOn(): Boolean = curBrightness > 0
+
+	/** Whether [id] is the camera this controller is lighting the torch through. */
+	fun isHolding(id: String?): Boolean = isOn() && id == cameraId
 
 	/**
 	 * Applies [brightness] clamped to `0..maxBrightness`. Zero closes the
 	 * camera; anything else is persisted and either opens the camera, re-captures,
 	 * or just records the level while a previous activation is still running.
 	 */
+	@Synchronized
 	fun setBrightness(brightness: Int) {
 		if (!isSupported()) return
 
@@ -149,17 +226,22 @@ class HighBrightnessTorchController private constructor(context: Context) {
 			return
 		}
 
-		XPrefs.Xprefs.edit().putInt("high_brightness_flashlight_level", level).apply()
+		XPrefs.Xprefs.edit().putInt(Constants.TORCH_LEVEL_KEY, level).apply()
+
+		if (level == curBrightness) return
+		curBrightness = level
+
+		if (!ownsCamera) {
+			cameraHandler.post { sendLevel(Constants.SYSTEM_UI_PACKAGE) }
+			return
+		}
 
 		if (camera == null && !isActivating) {
-			curBrightness = level
 			openCamera()
-		} else if (session != null) {
-			curBrightness = level
-			performCapture()
 		} else {
-			curBrightness = level
+			performCapture()
 		}
+		if (isOn()) notifyTorchCallbacks()
 	}
 
 	/** Turns the torch off if it is on, otherwise restores the last saved level. */
@@ -167,7 +249,7 @@ class HighBrightnessTorchController private constructor(context: Context) {
 		if (isOn()) {
 			setBrightness(0)
 		} else {
-			val lastBrightness = XPrefs.Xprefs.getInt("high_brightness_flashlight_level", maxBrightness)
+			val lastBrightness = XPrefs.Xprefs.getInt(Constants.TORCH_LEVEL_KEY, maxBrightness)
 			setBrightness(lastBrightness)
 		}
 	}
@@ -178,50 +260,78 @@ class HighBrightnessTorchController private constructor(context: Context) {
 			cameraManager!!.openCamera(
 				cameraId!!,
 				object : CameraDevice.StateCallback() {
-					override fun onOpened(c: CameraDevice) {
-						camera = c
-						createSession()
+					override fun onOpened(c: CameraDevice) = synchronized(this@HighBrightnessTorchController) {
+						if (isOn()) {
+							camera = c
+							createSession(c)
+						} else {
+							// Turned off while the camera was still opening.
+							isActivating = false
+							c.close()
+						}
 					}
 
-					override fun onDisconnected(c: CameraDevice) {
-						closeCamera()
-					}
+					override fun onDisconnected(c: CameraDevice) = onCameraLost(c)
 
-					override fun onError(c: CameraDevice, error: Int) {
-						closeCamera()
-					}
+					override fun onError(c: CameraDevice, error: Int) = onCameraLost(c)
 				},
 				cameraHandler,
 			)
 		} catch (e: CameraAccessException) {
-			isActivating = false
+			onCameraLost(null)
 		} catch (e: SecurityException) {
-			isActivating = false
+			onCameraLost(null)
 		}
 	}
 
-	private fun createSession() {
+	private fun createSession(device: CameraDevice) {
 		try {
 			val sessionConfig = SessionConfiguration(
 				SessionConfiguration.SESSION_REGULAR,
 				Collections.singletonList(OutputConfiguration(surface)),
 				cameraExecutor,
 				object : CameraCaptureSession.StateCallback() {
-					override fun onConfigured(s: CameraCaptureSession) {
-						session = s
-						isActivating = false
-						performCapture()
+					override fun onConfigured(s: CameraCaptureSession) = synchronized(this@HighBrightnessTorchController) {
+						if (camera === device) {
+							session = s
+							isActivating = false
+							performCapture()
+						}
 					}
 
-					override fun onConfigureFailed(s: CameraCaptureSession) {
-						closeCamera()
-					}
+					override fun onConfigureFailed(s: CameraCaptureSession) = onCameraLost(device)
 				},
 			)
-			camera!!.createCaptureSession(sessionConfig)
+			device.createCaptureSession(sessionConfig)
 		} catch (e: CameraAccessException) {
-			closeCamera()
+			onCameraLost(device)
 		}
+	}
+
+	/** Drops the torch after a failure or after another client took the camera. */
+	@Synchronized
+	private fun onCameraLost(device: CameraDevice?) {
+		if (camera != null && camera !== device) return
+		device?.close()
+		isActivating = false
+		closeCamera()
+		notifyTorchCallbacks()
+	}
+
+	/**
+	 * Replays the torch status to this process's callbacks. The camera service
+	 * only reports the camera as busy, so it never announces our level changes.
+	 */
+	private fun notifyTorchCallbacks() {
+		runCatching {
+			val global = ReflectedClass.of("android.hardware.camera2.CameraManager\$CameraManagerGlobal")
+				.callStaticMethod("get")
+			synchronized(getObjectField<Any>(global, "mLock")) {
+				getObjectField<Map<Any, Any>>(global, "mTorchCallbackMap").forEach { (callback, executor) ->
+					callMethod<Any?>(global, "updateTorchCallbackLocked", callback, executor)
+				}
+			}
+		}.onFailure { Logger.log(it) }
 	}
 
 	private fun performCapture() {
@@ -239,27 +349,25 @@ class HighBrightnessTorchController private constructor(context: Context) {
 	}
 
 	/** Zeroes the level and releases the session and device, ignoring close failures. */
+	@Synchronized
 	fun closeCamera() {
 		curBrightness = 0
+		if (!ownsCamera) {
+			cameraHandler.post { sendLevel(Constants.SYSTEM_UI_PACKAGE) }
+			return
+		}
+		// A pending open cannot be cancelled, so onOpened releases that device.
+		if (camera == null) return
 		isActivating = false
-		if (session != null) {
-			try {
-				session!!.close()
-			} catch (ignored: Exception) {
-			}
-			session = null
-		}
-		if (camera != null) {
-			try {
-				camera!!.close()
-			} catch (ignored: Exception) {
-			}
-			camera = null
-		}
+		runCatching { session?.close() }
+		session = null
+		runCatching { camera?.close() }
+		camera = null
 	}
 
 	/** Closes the camera and stops the private handler thread. */
 	private fun releaseInstance() {
+		runCatching { context.unregisterReceiver(levelReceiver) }
 		closeCamera()
 		cameraThread.quitSafely()
 		runCatching { surface.release() }
