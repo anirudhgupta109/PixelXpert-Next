@@ -7,7 +7,6 @@
     <string name="xposed_desc">Προσαρμογές για συσκευές Google Pixel</string>
     <string name="volume_tile_title">Ένταση πολυμέσων</string>
     <string name="caffeine_tile_title">Caffeine</string>
-    <string name="high_brightness_flashlight_tile_title">High Brightness Flashlight</string>
     <string name="enable_high_brightness_flashlight_title">High Brightness Flashlight</string>
     <string name="enable_high_brightness_flashlight_summary">Utilizes camera to reach higher brightness than what the system allows. Uses more power!</string>
     <string name="app_switch_tile_title">Εναλλαγή προφίλ εφαρμογής</string>

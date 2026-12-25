@@ -7,7 +7,6 @@
     <string name="xposed_desc">구글 픽셀용 커스텀마이징</string>
     <string name="volume_tile_title">미디어 볼륨</string>
     <string name="caffeine_tile_title">Caffeine</string>
-    <string name="high_brightness_flashlight_tile_title">High Brightness Flashlight</string>
     <string name="enable_high_brightness_flashlight_title">High Brightness Flashlight</string>
     <string name="enable_high_brightness_flashlight_summary">Utilizes camera to reach higher brightness than what the system allows. Uses more power!</string>
     <string name="app_switch_tile_title">앱 프로필 바꾸기</string>

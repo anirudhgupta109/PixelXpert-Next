@@ -7,7 +7,6 @@
     <string name="xposed_desc">Настройки для устройств Google Pixel</string>
     <string name="volume_tile_title">Громкость мультимедиа</string>
     <string name="caffeine_tile_title">Кофеин</string>
-    <string name="high_brightness_flashlight_tile_title">Высокая яркость фонарика</string>
     <string name="enable_high_brightness_flashlight_title">Высокая яркость фонарика</string>
     <string name="enable_high_brightness_flashlight_summary">Использует камеру для достижения большей яркости чем позволяет система. Использует больше энергии!</string>
     <string name="app_switch_tile_title">Сменить профиль приложения</string>
