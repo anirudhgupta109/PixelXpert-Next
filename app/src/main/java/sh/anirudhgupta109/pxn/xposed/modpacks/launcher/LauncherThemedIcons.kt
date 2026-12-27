@@ -104,12 +104,14 @@ class LauncherThemedIcons(context: Context) : XposedModPack(context) {
 	}
 
 	private fun reloadIcons() {
-		val iconCache = getObjectField(LAS, "iconCache")
+		// Only known where the icons need patching.
+		val launcherAppState = LAS ?: return
+		val iconCache = getObjectField(launcherAppState, "iconCache")
 
 		Handler(Looper.getMainLooper()).post {
 			callMethod(getObjectField(iconCache, "cache"), "clear")
 			callMethod(getObjectField(iconCache, "iconDb"), "clear")
-			callMethod(getObjectField(LAS, "model"), "forceReload")
+			callMethod(getObjectField(launcherAppState, "model"), "forceReload")
 		}
 	}
 
