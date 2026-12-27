@@ -472,7 +472,8 @@ private fun visibleBy(store: PrefStore, key: String?): Boolean {
 			// nothing until wireless ADB pinning is on.
 			"multiRowClockBottom" -> store.getBoolean("notificationAreaMultiRow", false)
 
-			"pinned_adb_port" -> store.getBoolean("pin_wireless_adb", false)
+			"pinned_adb_port", "pinned_adb_vpn_only", "pinned_adb_without_wifi" ->
+				store.getBoolean("pin_wireless_adb", false)
 
 			"FlatStandbyTime", "SleepOnFlatRespectWakeLock" ->
 				store.getBoolean("SleepOnFlatScreen", false)

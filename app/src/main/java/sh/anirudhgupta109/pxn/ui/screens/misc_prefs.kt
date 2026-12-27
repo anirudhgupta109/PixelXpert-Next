@@ -45,6 +45,20 @@ val misc_prefs: PrefScreen = PrefScreen(
 					dependency = "pin_wireless_adb",
 				),
 				SwitchPref(
+					key = "pinned_adb_vpn_only",
+					title = R.string.pinned_adb_vpn_only_title,
+					summary = R.string.pinned_adb_vpn_only_summary,
+					default = "false",
+					dependency = "pin_wireless_adb",
+				),
+				SwitchPref(
+					key = "pinned_adb_without_wifi",
+					title = R.string.pinned_adb_without_wifi_title,
+					summary = R.string.pinned_adb_without_wifi_summary,
+					default = "false",
+					dependency = "pin_wireless_adb",
+				),
+				SwitchPref(
 					key = "EnableClipboardSmartActions",
 					title = R.string.clipboard_smart_actions_title,
 					default = "false",
