@@ -51,6 +51,12 @@ val misc_prefs: PrefScreen = PrefScreen(
 					summaryOn = R.string.general_on,
 					summaryOff = R.string.general_off,
 				),
+				SwitchPref(
+					key = "restart_always_on_vpn",
+					title = R.string.restart_always_on_vpn_title,
+					summary = R.string.restart_always_on_vpn_summary,
+					default = "false",
+				),
 			),
 		),
 		Category(

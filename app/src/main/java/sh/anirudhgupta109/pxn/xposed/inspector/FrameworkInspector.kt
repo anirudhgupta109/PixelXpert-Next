@@ -109,6 +109,16 @@ object FrameworkInspector {
 		frameworkItems.add(
 			InspectionUtils.checkMethod(
 				loader,
+				"com.android.server.connectivity.Vpn",
+				"startAlwaysOnVpn",
+				"Vpn#startAlwaysOnVpn (Restart always-on VPN)",
+				utilized = true,
+			),
+		)
+
+		frameworkItems.add(
+			InspectionUtils.checkMethod(
+				loader,
 				"com.android.server.display.DisplayPowerController",
 				"clampScreenBrightness",
 				"DisplayPowerController#clampScreenBrightness (Brightness Range)",
