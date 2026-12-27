@@ -611,6 +611,9 @@
 
     <string name="sb_multi_row_clock_bottom">Move clock to bottom row</string>
 
+    <string name="hide_debugging_notifications_title">Hide debugging notifications</string>
+    <string name="hide_debugging_notifications_summary">Hide the notifications shown while USB or wireless debugging is connected</string>
+
     <string name="pin_wireless_adb_title">Pin Wireless ADB Port</string>
     <string name="pin_wireless_adb_summary">Forward a specific static port to the randomized Wireless Debugging TLS port, allowing easy connections like "adb connect ip:port"</string>
     <string name="pinned_adb_port_title">Pinned ADB Port</string>
