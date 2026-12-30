@@ -2,15 +2,15 @@
 <resources>
     <!--General strings-->
     <string name="app_themed_icon_title">其他主题图标</string>
-    <string name="google_settings_design_title">Use Google settings design</string>
-    <string name="google_settings_design_summary">Rounded search bar and colourful icons</string>
+    <string name="google_settings_design_title">使用 Google 设置风格</string>
+    <string name="google_settings_design_summary">圆角搜索栏和彩色图标</string>
     <string name="xposed_desc">自定义 Google Pixel 设备</string>
     <string name="volume_tile_title">媒体音量</string>
     <string name="caffeine_tile_title">Caffeine</string>
     <string name="high_brightness_flashlight_tile_title">High Brightness Flashlight</string>
-    <string name="enable_high_brightness_flashlight_title">High Brightness Flashlight</string>
-    <string name="enable_high_brightness_flashlight_summary">Utilizes camera to reach higher brightness than what the system allows. Uses more power!</string>
-    <string name="app_switch_tile_title">Switch App Profile</string>
+    <string name="enable_high_brightness_flashlight_title">高亮度手电筒</string>
+    <string name="enable_high_brightness_flashlight_summary">利用相机达到高于系统限制的亮度。会消耗更多电量！</string>
+    <string name="app_switch_tile_title">切换应用空间</string>
     <string name="hide_default">隐藏 (默认)</string>
     <string name="percent_of_default_size">% 默认</string>
     <string name="overlay_none_title">(默认)</string>
@@ -51,14 +51,14 @@
     <string name="statusbar_header_summary">小小一条栏，信息大有用</string>
     <string name="nav_header">导航栏</string>
     <string name="nav_header_summary">改变您穿梭于 App 之间的方式</string>
-    <string name="notifications_header_title">Sound &amp; notifications</string>
-    <string name="notifications_header_summary">Keep the pings and volume in check</string>
-    <string name="display_header_title">Display</string>
-    <string name="display_header_summary">Bend the screen to your will</string>
-    <string name="gestures_header_title">Gestures &amp; buttons</string>
-    <string name="gestures_header_summary">Make your taps and keys do more</string>
-    <string name="power_header_title">Power &amp; flashlight</string>
-    <string name="power_header_summary">Light up the dark and tweak power</string>
+    <string name="notifications_header_title">声音与通知</string>
+    <string name="notifications_header_summary">管理通知提示音与音量</string>
+    <string name="display_header_title">显示</string>
+    <string name="display_header_summary">随心所欲调整屏幕</string>
+    <string name="gestures_header_title">手势与按键</string>
+    <string name="gestures_header_summary">让你的点按与按键发挥更多作用</string>
+    <string name="power_header_title">电源与手电筒</string>
+    <string name="power_header_summary">点亮黑暗，调整电源设置</string>
     <string name="dialer_header">电话与拨号</string>
     <string name="dialer_header_summary">为您的电话拨打提供一些助力</string>
     <string name="misc_header">杂项</string>
@@ -70,27 +70,27 @@
     <string name="hotspot_header">热点</string>
     <string name="hotspot_header_summary">如果您要深挖 WiFi 热点的隐藏功能</string>
     <!--Section titles for reorganized menus-->
-    <string name="aod_doze_category">Always-on display</string>
-    <string name="display_brightness_resolution_category">Brightness &amp; resolution</string>
-    <string name="display_layout_category">Screen &amp; windows</string>
-    <string name="display_capture_category">Screen capture</string>
-    <string name="gestures_screen_wake_category">Screen &amp; ambient gestures</string>
-    <string name="gestures_homescreen_category">Pixel Launcher</string>
-    <string name="home_double_tap_action_title">Double-tap home screen</string>
-    <string name="home_double_tap_action_summary">Applies only to Pixel Launcher</string>
-    <string name="expand_qs">Open quick settings</string>
-    <string name="gestures_hardware_torch_category">Flashlight shortcut</string>
-    <string name="power_charging_category">Power &amp; charging</string>
-    <string name="power_flashlight_category">Flashlight</string>
-    <string name="sound_media_category">Sound &amp; media</string>
-    <string name="system_tools_category">System &amp; developer tools</string>
+    <string name="aod_doze_category">息屏显示</string>
+    <string name="display_brightness_resolution_category">亮度与分辨率</string>
+    <string name="display_layout_category">屏幕与窗口</string>
+    <string name="display_capture_category">截屏</string>
+    <string name="gestures_screen_wake_category">屏幕与息屏手势</string>
+    <string name="gestures_homescreen_category">Pixel 启动器</string>
+    <string name="home_double_tap_action_title">双击主屏幕</string>
+    <string name="home_double_tap_action_summary">仅适用于 Pixel 启动器</string>
+    <string name="expand_qs">打开快捷设置</string>
+    <string name="gestures_hardware_torch_category">手电筒快捷方式</string>
+    <string name="power_charging_category">电源与充电</string>
+    <string name="power_flashlight_category">手电筒</string>
+    <string name="sound_media_category">声音与媒体</string>
+    <string name="system_tools_category">系统与开发者工具</string>
     <!-- Hotspot settings-->
     <string name="hotspot_hide_ssid_title">隐藏 SSID</string>
     <string name="hotspot_inactivity_timeout_title">自动关闭时间</string>
     <string name="hotspot_max_client_title">最大连接数</string>
     <string name="hotspot_disable_approval_title">已绕过热点的问题</string>
     <string name="hotspot_disable_approval_summary">允许非“预先批准”客户端无缝连接</string>
-    <string name="hotspot_force_unsupported_regions">Remove hotspot limitations in unsupported regions</string>
+    <string name="hotspot_force_unsupported_regions">解除不受支持地区的热点限制</string>
     <!--Lock screen related-->
     <string name="ls_general_options">锁屏选项</string>
     <string name="hide_avatar_title">隐藏用户头像 (多用户模式)</string>
@@ -115,8 +115,8 @@
     <string name="easy_unlock_summary">如果第一次未生效，请重试</string>
     <string name="charging_info_title">锁屏显示充电信息</string>
     <string name="disable_lockscreen_pill_title">不显示 “自定义锁屏”胶囊</string>
-    <string name="block_qs_power_on_lockscreen_title">Block sensitive QS tiles &amp; power menu</string>
-    <string name="block_qs_power_on_lockscreen_summary">Prevents toggling network tiles and opening the power menu while the device is locked</string>
+    <string name="block_qs_power_on_lockscreen_title">锁屏时屏蔽敏感快捷设置磁贴与电源菜单</string>
+    <string name="block_qs_power_on_lockscreen_summary">设备锁定时，阻止切换网络磁贴和打开电源菜单</string>
     <string name="imperial_units_title">使用英制单位</string>
     <!--Status bar related-->
     <string name="double_tap_sleep_title">双击息屏</string>
@@ -269,10 +269,10 @@
     <string name="qs_tile_secondary_label_size">磁贴标签内容大小</string>
     <string name="quick_settings_tiles_category">磁贴选项</string>
     <string name="qs_volume_unmute_title">音量磁贴取消静音时音量</string>
-    <string name="qs_footer_category">Quick settings footer</string>
-    <string name="qs_build_number_enabled_title">Custom build number</string>
-    <string name="qs_build_number_text_title">Build number text</string>
-    <string name="qs_build_number_text_summary">Leave empty to keep the default build number.</string>
+    <string name="qs_footer_category">快捷设置页脚</string>
+    <string name="qs_build_number_enabled_title">自定义版本号</string>
+    <string name="qs_build_number_text_title">版本号文本</string>
+    <string name="qs_build_number_text_summary">留空则保留默认版本号。</string>
     <!--Navigation bar related-->
     <string name="back_gesture_category_title">返回手势</string>
     <string name="back_from_left_title">屏幕左侧</string>
@@ -282,10 +282,10 @@
     <string name="gesture_nav_pill_cat">小白条宽度</string>
     <string name="gesture_nav_pill_width_title">对比标准大小的宽度</string>
     <string name="gesture_nav_pill_height_title">对比标准大小的高度</string>
-    <string name="keyboard_space_cat">Keyboard space</string>
-    <string name="keyboard_space_hide_buttons_title">Hide back and keyboard switcher buttons</string>
-    <string name="cursor_control_title">Cursor control keys while typing</string>
-    <string name="cursor_control_summary">Show left and right cursor keys in the navigation bar while the keyboard is open</string>
+    <string name="keyboard_space_cat">键盘下方空白</string>
+    <string name="keyboard_space_hide_buttons_title">隐藏返回键和键盘切换按钮</string>
+    <string name="cursor_control_title">输入时显示光标控制键</string>
+    <string name="cursor_control_summary">键盘打开时在导航栏显示左右光标键</string>
     <string name="cursor_left_desc">Move cursor left</string>
     <string name="cursor_right_desc">Move cursor right</string>
     <string name="threebutton_header_title">三按钮导航</string>
@@ -295,7 +295,7 @@
     <string name="three_button_center_title">中按钮</string>
     <string name="three_button_right_title">右按钮</string>
     <string name="hide_navbar_title">隐藏小白条</string>
-    <string name="hide_navbar_insets_title">Hide navigation bar insets</string>
+    <string name="hide_navbar_insets_title">隐藏导航栏内边距</string>
     <string name="taskbar_as_recents_title">将任务栏替换为 PixelXpert 最近任务栏</string>
     <string name="taskbar_enable_google_recents">在任务栏上启用 Android 最近任务</string>
     <string name="taskbar_height_title">任务栏高度</string>
@@ -322,8 +322,8 @@
     <string name="allow_all_screen_rotations">强制解锁屏幕旋转</string>
     <string name="allow_all_screen_rotations_summary">将同时无视手动旋转悬浮钮</string>
     <string name="force_no_cutout">无视屏幕开孔</string>
-    <string name="hide_app_handle_title">Hide desktop app handle</string>
-    <string name="hide_app_handle_summary">Hides the desktop-windowing pill handle drawn at the top of apps</string>
+    <string name="hide_app_handle_title">隐藏桌面应用把手</string>
+    <string name="hide_app_handle_summary">隐藏应用顶部用于桌面窗口模式的药丸形把手</string>
     <string name="clear_all_reposition_title">最近任务右侧添加 清除所有 按钮</string>
     <string name="force_themed_icons_title">自动生成缺少的主题图标</string>
     <string name="force_themed_icons_summary">仅 Pixel 启动器</string>
@@ -387,14 +387,14 @@
     <string name="vibration_type_notification">强度由系统通知振动设置定义</string>
     <string name="dialer_mute_record_message_title">删除通话录音通知</string>
     <string name="dialer_mute_record_message_summary">仅适用于已启用通话录制的谷歌电话应用</string>
-    <string name="radio_force_volte_nr">Force VoLTE/NR in unsupported regions</string>
+    <string name="radio_force_volte_nr">在不受支持的地区强制启用 VoLTE/NR</string>
     <!-- Arrays strings -->
     <!-- Quick pull down -->
     <string name="pull_down_left">左侧</string>
     <string name="pull_down_right">右侧</string>
     <!-- Battery styles -->
     <string name="word_default">默认</string>
-    <string name="reset_to_default">Reset to default</string>
+    <string name="reset_to_default">恢复默认</string>
     <!-- Clock position -->
     <string name="clock_default">左侧 (默认)</string>
     <string name="clock_center">中间</string>
@@ -441,7 +441,7 @@
     <string name="menu_updates">App 更新</string>
     <string name="monitoring_category_title">监控选项</string>
     <string name="netstat_header">网络统计设置</string>
-    <string name="string_formatter_manual_body_v3">In addition to the normal text, dynamic variables are also available, like Date, Data usage and Temperature:\n\n$G\&lt;format\&gt; : Gregorian date, based on format*\n$P&lt;format&gt; : Persian date, based on format*\n$Nrx : Total Downloads in specified period ** ***\n$Ntx: Total Uploads in specified period ** ***\n$Nall : Total Traffic in specified period ** ***\n$Nssid : WiFi SSID name (if applicable)\n\n$T\&lt;format\&gt;[interval] : Temperature; \nformat can be b (for battery), c (for CPU), g (for GPU) and s (for skin) \nLastly, there is OPTIONAL number of update interval in seconds (default: 60 seconds)\n\n*for format documentation, search for \"Java Date Format\"\n**You can specify the statistics period in PixelXpert-Next/Status bar/Network statistics settings\n***If you replace $N with $Nc you will get with mobile data statistics (e.g. $Ncrx instead of Nrx)</string>
+    <string name="string_formatter_manual_body_v3">除了普通文本外，还可以使用动态变量，例如日期、数据使用量和温度：\n\n$G\&lt;format\&gt; ：公历日期，基于格式*\n$P&lt;format&gt; ：波斯日期，基于格式*\n$Nrx ：指定时间段内的下载总量 ** ***\n$Ntx ：指定时间段内的上传总量 ** ***\n$Nall ：指定时间段内的总流量 ** ***\n$Nssid ：WiFi SSID 名称（如适用）\n\n$T\&lt;format\&gt;[interval] ：温度；\nformat 可为 b（电池）、c（CPU）、g（GPU）和 s（皮肤）\n最后，可选择设置更新间隔（秒）（默认：60 秒）\n\n*格式说明请搜索“Java 日期格式”\n**可在 PixelXpert-Next/状态栏/网络统计设置中指定统计周期\n***将 $N 替换为 $Nc 可获取移动数据统计（例如用 $Ncrx 代替 Nrx）</string>
     <string name="update_channel_name">更新</string>
     <string name="download_channel_name">下载</string>
     <string name="assets_download_title">正在下载文件</string>
@@ -538,6 +538,7 @@
     <string name="torch">开关手电筒</string>
     <string name="camera">启动相机</string>
     <string name="assistant">启动语音助手</string>
+    <string name="wallet">打开钱包</string>
     <string name="pause_media">播放/暂停媒体</string>
     <string name="skip_media_next">媒体控制 - 跳过</string>
     <string name="skip_media_prev">媒体控制 - 上一个</string>
@@ -552,26 +553,26 @@
     <string name="restart_postpone">稍后重启</string>
     <string name="restart_now">立即重启</string>
     <string name="watts">Watts</string>
-    <string name="fast_charging_threshold_title">Fast charging threshold</string>
+    <string name="fast_charging_threshold_title">快速充电阈值</string>
     <string name="sb_multi_row_clock_bottom">Move clock to bottom row</string>
-    <string name="pin_wireless_adb_title">Pin Wireless ADB Port</string>
-    <string name="pin_wireless_adb_summary">Forward a specific static port to the randomized Wireless Debugging TLS port, allowing easy connections like \"adb connect ip:port\"</string>
-    <string name="pinned_adb_port_title">Pinned ADB Port</string>
-    <string name="pinned_adb_port_summary">The static port to listen on (default 5555)</string>
+    <string name="pin_wireless_adb_title">固定无线 ADB 端口</string>
+    <string name="pin_wireless_adb_summary">将指定的固定端口转发到随机的无线调试 TLS 端口，方便使用“adb connect ip:port”等方式连接</string>
+    <string name="pinned_adb_port_title">固定 ADB 端口</string>
+    <string name="pinned_adb_port_summary">要监听的固定端口（默认 5555）</string>
     <string name="qs_brightness_slider_bottom_title">Brightness Slider Below Tiles</string>
     <string name="qs_brightness_slider_bottom_desc">Move the brightness slider below the quick settings tiles</string>
     <string name="qqs_brightness_slider_title">Always Show Brightness Slider</string>
     <string name="qqs_brightness_slider_desc">Show the brightness slider in collapsed quick settings and share it with expanded quick settings</string>
-    <string name="QS_auto_brightness_title">Adaptive brightness shortcut</string>
-    <string name="QS_auto_brightness_desc">Add a toggle for adaptive brightness next to the brightness slider</string>
+    <string name="QS_auto_brightness_title">自适应亮度快捷方式</string>
+    <string name="QS_auto_brightness_desc">在亮度滑块旁添加自适应亮度开关</string>
     <string name="qs_media_player_top_title">Media Player on Top</string>
     <string name="qs_media_player_top_desc">Show media player above tiles</string>
-    <string name="qs_layout_category_title">Quick settings layout</string>
-    <string name="qs_brightness_position_title">Brightness position</string>
-    <string name="qs_tiles_position_title">Tiles position</string>
-    <string name="qs_media_player_position_title">Media player position</string>
-    <string name="qs_always_show_title">Always show</string>
-    <string name="qs_layout_always_show_note">In collapsed Quick Settings, the media player cannot be placed between the brightness slider and tiles.</string>
+    <string name="qs_layout_category_title">快捷设置布局</string>
+    <string name="qs_brightness_position_title">亮度条位置</string>
+    <string name="qs_tiles_position_title">磁贴位置</string>
+    <string name="qs_media_player_position_title">媒体播放器位置</string>
+    <string name="qs_always_show_title">始终显示</string>
+    <string name="qs_layout_always_show_note">在折叠的快捷设置中，媒体播放器无法放在亮度滑块与磁贴之间。</string>
     <string name="reorder">Reorder</string>
     <!--Hook Audit Screen-->
     <string name="hook_audit_title">Hook Audit &amp; Diagnostics</string>
