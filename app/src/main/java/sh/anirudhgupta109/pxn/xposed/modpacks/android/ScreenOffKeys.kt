@@ -2,11 +2,13 @@ package sh.anirudhgupta109.pxn.xposed.modpacks.android
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.media.AudioManager
 import android.os.Handler
 import android.os.SystemClock
 import android.os.VibrationAttributes.USAGE_ACCESSIBILITY
 import android.os.VibrationEffect.EFFECT_TICK
+import android.provider.Settings
 import android.view.KeyEvent
 import android.view.KeyEvent.ACTION_DOWN
 import android.view.KeyEvent.ACTION_UP
@@ -60,10 +62,7 @@ class ScreenOffKeys(context: Context) : XposedModPack(context) {
 		const val PHYSICAL_ACTION_CAMERA = 2
 		const val PHYSICAL_ACTION_ASSISTANT = 3
 
-		/**
-		 * @noinspection unused
-		 */
-		const val PHYSICAL_ACTION_DND = 4
+		const val PHYSICAL_ACTION_WALLET = 4
 		const val PHYSICAL_ACTION_PLAY_PAUSE = 5
 		const val PHYSICAL_ACTION_MEDIA_NEXT = 6
 		const val PHYSICAL_ACTION_MEDIA_PREV = 7
@@ -72,6 +71,12 @@ class ScreenOffKeys(context: Context) : XposedModPack(context) {
 		const val CAMERA_LAUNCH_SOURCE_POWER_DOUBLE_TAP = 1
 		private const val INVOCATION_TYPE_POWER_BUTTON_LONG_PRESS = 6
 		const val ACTION_COMPLETE = 1 // SingleKeyGestureEvent
+		private const val LAUNCH_WALLET_ON_DOUBLE_TAP_POWER = 1
+		private const val SETTING_DOUBLE_TAP_POWER_GESTURE = "double_tap_power_button_gesture"
+		private const val SETTING_DOUBLE_TAP_POWER_GESTURE_ENABLED = "double_tap_power_button_gesture_enabled"
+		private const val SETTING_CAMERA_DOUBLE_TAP_POWER_DISABLED = "camera_double_tap_power_gesture_disabled"
+
+		private val sIsExecutingGesture = ThreadLocal<Boolean>()
 
 		private var longPressPowerButtonScreenOff = 0
 		private var longPressPowerButtonScreenOn = 0
@@ -115,6 +120,7 @@ class ScreenOffKeys(context: Context) : XposedModPack(context) {
 			AnimateFlashlight = Xprefs.getBoolean("AnimateFlashlight", false)
 			//noinspection ResultOfMethodCallIgnored
 			SystemUtils.CameraManager() // init CameraManager to listen to flash status
+			ensureDoubleTapPowerEnabledIfNeeded()
 		} catch (ignored: Throwable) {
 		}
 	}
@@ -140,11 +146,30 @@ class ScreenOffKeys(context: Context) : XposedModPack(context) {
 			GestureLauncherServiceClass
 				.before("handleCameraGesture")
 				.run { param ->
+					if (sIsExecutingGesture.get() == true) return@run
+
 					val fromPowerDoubleTap = param.args.size <= 1 ||
 						param.args[1] == CAMERA_LAUNCH_SOURCE_POWER_DOUBLE_TAP
 					val screenIsOn = if (fromPowerDoubleTap) screenIsOn() else deviceIsInteractive()
 					val action = resolveAction(KEYCODE_CAMERA, screenIsOn)
 					if (fromPowerDoubleTap) finishScreenOffGesture(action, screenIsOn)
+
+					if (action == PHYSICAL_ACTION_DEFAULT) {
+						if (fromPowerDoubleTap) {
+							if (!stockDoubleTapPowerGestureEnabled()) {
+								param.setResult(true)
+								return@run
+							}
+							if (stockDoubleTapPowerAction() == LAUNCH_WALLET_ON_DOUBLE_TAP_POWER) {
+								if (launchAction(PHYSICAL_ACTION_WALLET, screenIsOn, true)) {
+									param.setResult(true)
+								}
+								return@run
+							}
+						}
+						return@run
+					}
+
 					if (action == PHYSICAL_ACTION_CAMERA) return@run
 
 					val handled = launchAction(
@@ -158,16 +183,34 @@ class ScreenOffKeys(context: Context) : XposedModPack(context) {
 					}
 				}
 
+			GestureLauncherServiceClass
+				.before("handleWalletGesture")
+				.run { param ->
+					if (sIsExecutingGesture.get() == true) return@run
+
+					val screenIsOn = screenIsOn()
+					val action = resolveAction(KEYCODE_CAMERA, screenIsOn)
+					finishScreenOffGesture(action, screenIsOn)
+
+					if (action == PHYSICAL_ACTION_DEFAULT) {
+						if (!stockDoubleTapPowerGestureEnabled()) {
+							param.setResult(true)
+						}
+						return@run
+					}
+					if (action == PHYSICAL_ACTION_WALLET) return@run
+
+					val handled = launchAction(action, screenIsOn, true)
+					if (handled) {
+						param.setResult(true)
+					}
+				}
+
 			PhoneWindowManagerClass
 				.after("enableScreen")
 				.run { param ->
 					windowMan = param.thisObject
-
-					setObjectField(
-						getObjectField(param.thisObject, "mGestureLauncherService"),
-						"mCameraDoubleTapPowerEnabled",
-						true,
-					)
+					ensureDoubleTapPowerEnabledIfNeeded()
 				}
 
 			PhoneWindowManagerClass
@@ -423,6 +466,110 @@ class ScreenOffKeys(context: Context) : XposedModPack(context) {
 		return SystemUtils.PowerManager()!!.isInteractive()
 	}
 
+	private fun isDoublePressRemapped(): Boolean =
+		doublePressPowerButtonScreenOff != PHYSICAL_ACTION_DEFAULT ||
+			doublePressPowerButtonScreenOn != PHYSICAL_ACTION_DEFAULT
+
+	private fun stockDoubleTapPowerGestureEnabled(): Boolean = runCatching {
+		val enabled = Settings.Secure.getInt(
+			mContext.contentResolver,
+			SETTING_DOUBLE_TAP_POWER_GESTURE_ENABLED,
+			-1,
+		)
+		if (enabled != -1) {
+			enabled == 1
+		} else {
+			Settings.Secure.getInt(
+				mContext.contentResolver,
+				SETTING_CAMERA_DOUBLE_TAP_POWER_DISABLED,
+				0,
+			) == 0
+		}
+	}.getOrDefault(true)
+
+	private fun stockDoubleTapPowerAction(): Int = runCatching {
+		Settings.Secure.getInt(
+			mContext.contentResolver,
+			SETTING_DOUBLE_TAP_POWER_GESTURE,
+			0,
+		)
+	}.getOrDefault(0)
+
+	/**
+	 * Android 17 keeps separate camera and wallet flags in GestureLauncherService.
+	 * Only light up the camera flag ourselves when the module actually remaps a
+	 * double-press gesture and the stock gesture is completely off; with the
+	 * default action the stock wallet/camera choice must be left untouched.
+	 */
+	private fun ensureDoubleTapPowerEnabledIfNeeded() {
+		if (windowMan == null) return
+		runCatching {
+			val gestureLauncherService = getObjectField(windowMan, "mGestureLauncherService") ?: return
+			val cameraEnabled =
+				runCatching { getObjectField(gestureLauncherService, "mCameraDoubleTapPowerEnabled") as? Boolean }
+					.getOrNull()
+
+			if (isDoublePressRemapped()) {
+				val walletEnabled = runCatching {
+					getObjectField(gestureLauncherService, "mWalletDoubleTapPowerEnabled") as? Boolean
+				}.getOrNull()
+				if (cameraEnabled != true && walletEnabled != true) {
+					setObjectField(gestureLauncherService, "mCameraDoubleTapPowerEnabled", true)
+				}
+			} else if (cameraEnabled == true &&
+				(!stockDoubleTapPowerGestureEnabled() ||
+					stockDoubleTapPowerAction() == LAUNCH_WALLET_ON_DOUBLE_TAP_POWER)
+			) {
+				// The module may have enabled the camera flag in an earlier version.
+				// Ask the framework to recompute both flags from the stock settings.
+				runCatching { callMethod(gestureLauncherService, "updateCameraDoubleTapPowerEnabled") }
+				runCatching { callMethod(gestureLauncherService, "updateWalletDoubleTapPowerEnabled") }
+			}
+		}
+	}
+
+	private fun <T> withGestureExecution(block: () -> T): T {
+		val wasExecuting = sIsExecutingGesture.get() == true
+		sIsExecutingGesture.set(true)
+		return try {
+			block()
+		} finally {
+			if (wasExecuting) {
+				sIsExecutingGesture.set(true)
+			} else {
+				sIsExecutingGesture.remove()
+			}
+		}
+	}
+
+	private fun launchWalletGesture(): Boolean {
+		val gestureLauncherService = getObjectField(windowMan, "mGestureLauncherService")
+		val handledByGestureLauncher = runCatching {
+			withGestureExecution {
+				callMethod(gestureLauncherService, "handleWalletGesture") as? Boolean ?: false
+			}
+		}.getOrDefault(false)
+		if (handledByGestureLauncher) return true
+
+		val handledByStatusBar = runCatching {
+			val statusBarManagerInternal =
+				ReflectedClass.of("com.android.server.statusbar.StatusBarManagerInternal").clazz
+			val statusBarManager = ReflectedClass.of("com.android.server.LocalServices")
+				.callStaticMethod("getService", statusBarManagerInternal)
+			callMethod(statusBarManager, "onWalletLaunchGestureDetected")
+			statusBarManager != null
+		}.getOrDefault(false)
+		if (handledByStatusBar) return true
+
+		return runCatching {
+			mContext.startActivity(
+				Intent("android.service.quickaccesswallet.action.VALUABLES")
+					.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+			)
+			true
+		}.getOrDefault(false)
+	}
+
 	/**
 	 * @noinspection DataFlowIssue
 	 */
@@ -442,13 +589,22 @@ class ScreenOffKeys(context: Context) : XposedModPack(context) {
 				PHYSICAL_ACTION_CAMERA -> {
 					try {
 						val gestureLauncherService = getObjectField(windowMan, "mGestureLauncherService")
-						handled =
+						handled = withGestureExecution {
 							callMethod(
 								gestureLauncherService,
 								"handleCameraGesture",
 								false,
 								CAMERA_LAUNCH_SOURCE_POWER_DOUBLE_TAP,
 							) as Boolean
+						}
+						shouldSleep = false
+					} catch (ignored: Throwable) {
+					}
+				}
+
+				PHYSICAL_ACTION_WALLET -> {
+					try {
+						handled = launchWalletGesture()
 						shouldSleep = false
 					} catch (ignored: Throwable) {
 					}

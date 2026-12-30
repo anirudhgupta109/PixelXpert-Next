@@ -99,6 +99,16 @@ object FrameworkInspector {
 		frameworkItems.add(
 			InspectionUtils.checkMethod(
 				loader,
+				"com.android.server.GestureLauncherService",
+				"handleWalletGesture",
+				"GestureLauncherService#handleWalletGesture (ScreenOffKeys)",
+				utilized = true,
+			),
+		)
+
+		frameworkItems.add(
+			InspectionUtils.checkMethod(
+				loader,
 				"com.android.server.adb.AdbDebuggingManager\$AdbDebuggingHandler",
 				"onAdbdWifiServerConnected",
 				"AdbDebuggingHandler#onAdbdWifiServerConnected (Wireless ADB Pin)",
