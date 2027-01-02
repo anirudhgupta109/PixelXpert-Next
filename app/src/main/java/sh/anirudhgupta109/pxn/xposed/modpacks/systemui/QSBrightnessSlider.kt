@@ -503,7 +503,14 @@ class QSBrightnessSlider(context: Context) : XposedModPack(context) {
 				val mediaInRow = param.args.firstOrNull { it is Boolean } as? Boolean
 				if (mediaInRow != false) return@run
 
-				val qqs = param.args.getOrNull(0) ?: return@run
+				val parameterTypes = (param.method as Method).parameterTypes
+				val slotIndices = parameterTypes.indices
+					.filter { isSlotType(parameterTypes[it]) }
+				if (slotIndices.size != 2) return@run
+				val qqsIndex = slotIndices[0]
+				val mediaIndex = slotIndices[1]
+
+				val qqs = param.args.getOrNull(qqsIndex) ?: return@run
 				if (shadeQqsSlots.containsValue(qqs)) return@run
 
 				val qqsSlot = if (brightnessInQqs) {
@@ -519,18 +526,17 @@ class QSBrightnessSlider(context: Context) : XposedModPack(context) {
 				} else {
 					qqs
 				}
-				if (!setSlots(param, 0 to qqsSlot)) return@run
+				if (!setSlots(param, qqsIndex to qqsSlot)) return@run
 
 				if (!mediaOnTop) return@run
 
-				val orderIndex = (param.method as Method).parameterTypes
-					.indexOfFirst { it == List::class.java }
+				val orderIndex = parameterTypes.indexOfFirst { it == List::class.java }
 				val order = param.args.getOrNull(orderIndex) as? List<*>
 				if (order != null) {
 					order.withMediaFirst()?.let { param.args[orderIndex] = it }
 				} else {
-					val media = param.args.getOrNull(1) ?: return@run
-					setSlots(param, 0 to media, 1 to qqsSlot)
+					val media = param.args.getOrNull(mediaIndex) ?: return@run
+					setSlots(param, qqsIndex to media, mediaIndex to qqsSlot)
 				}
 			}
 		}
