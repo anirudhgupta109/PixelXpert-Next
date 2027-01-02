@@ -1,3 +1,19 @@
+**canary-550**  
+- Resolve MediaAndQqsLayout slot indices dynamically  
+- Override lockscreen_behind_scrim_alpha instead of WallpaperManager.getWallpaperDimAmount  
+- Use 1-arg showPrimaryBouncer with fallback and drop dead legacy path  
+- Trigger SystemUI reload on QQSRowsL preference update  
+- Fix wattage overflow and unit conversion in calculateChargingSpeed  
+- Use SystemUiProxy.onBackEvent with legacy fallback  
+- Remove duplicate taskBarMode preference read  
+- Hook WorkspaceTouchListener.onDoubleTapEvent directly  
+- Use UntitledPreferenceCategory and public Preference APIs  
+- Preserve stock Wallet double-tap when power double-press is Default  
+- Resolve 4-arg launchAssistAction overload explicitly  
+- Read media_vol_steps via android.os.SystemProperties  
+- Pass DEFAULT_DISPLAY to backKeyPress  
+- Fall back to ServiceManager when mThermalService is null  
+  
 **canary-549**  
 - Fix QS tile label and secondary label size scaling  
 - Fix in-app language selection and add System default option  
